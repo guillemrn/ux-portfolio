@@ -92,16 +92,16 @@ export const SERVICES: Service[] = [
   },
 ];
 
-export type Question = { key: 'biz' | 'info' | 'time' | 'web'; q: string; options: string[] };
+export type Question = { key: 'biz' | 'info' | 'time' | 'web'; q: string; options: string[]; multi?: boolean };
 
 export const QUESTIONS: Question[] = [
-  { key: 'biz', q: 'Tu negocio', options: ['Comercio', 'Servicios', 'Producción', 'Startup o idea', 'Institución'] },
-  { key: 'info', q: '¿Dónde está tu información?', options: ['Excel', 'Papel', 'WhatsApp', 'Un sistema', 'En ningún lado'] },
-  { key: 'time', q: '¿Qué te quita tiempo?', options: ['Mensajes', 'Ventas', 'Cotizaciones', 'Reportes', 'Citas'] },
-  { key: 'web', q: '¿Tienes sitio web?', options: ['Sí', 'Sí, pero no vende', 'No'] },
+  { key: 'biz', q: '¿A qué se dedica tu negocio?', options: ['Comercio', 'Servicios', 'Fabrico o produzco', 'Startup o idea', 'Institución'] },
+  { key: 'info', q: '¿Dónde está tu información?', options: ['Excel', 'Papel', 'WhatsApp', 'Un sistema o app', 'En ningún lado'] },
+  { key: 'time', q: '¿Qué te quita tiempo?', options: ['Mensajes', 'Ventas', 'Cotizaciones', 'Reportes', 'Citas'], multi: true },
+  { key: 'web', q: '¿Tienes sitio web?', options: ['Sí, y funciona bien', 'Sí, pero no vende', 'No'] },
 ];
 
-export type Answers = Partial<Record<Question['key'], string>>;
+export type Answers = { biz?: string; info?: string; time?: string[]; web?: string };
 export type Opportunity = { service: string; title: string; desc: string };
 
 const OPP = {
@@ -127,24 +127,33 @@ export function getOpportunities(a: Answers): Opportunity[] {
   // Orden = prioridad sugerida: primero lo que más tiempo libera.
   if (a.info === 'WhatsApp') add(OPP.pedidos);
   if (a.info === 'Excel' || a.info === 'Papel' || a.info === 'En ningún lado') add(OPP.centralizar);
-  if (a.time === 'Mensajes') add(OPP.respuestas);
-  if (a.time === 'Ventas') add(OPP.ventas);
-  if (a.time === 'Cotizaciones') add(OPP.cotizador);
-  if (a.time === 'Reportes') add(OPP.dashboard);
-  if (a.time === 'Citas') add(OPP.agenda);
+  const time = a.time ?? [];
+  if (time.includes('Mensajes')) add(OPP.respuestas);
+  if (time.includes('Ventas')) add(OPP.ventas);
+  if (time.includes('Cotizaciones')) add(OPP.cotizador);
+  if (time.includes('Reportes')) add(OPP.dashboard);
+  if (time.includes('Citas')) add(OPP.agenda);
   if (a.web === 'No') add(OPP.sitio);
   if (a.web === 'Sí, pero no vende') add(OPP.rediseno);
   if (a.biz === 'Startup o idea') add(OPP.mvp);
   if (a.biz === 'Institución') add(OPP.ruta);
-  if (a.info === 'Un sistema') add(OPP.sistema);
+  if (a.info === 'Un sistema o app') add(OPP.sistema);
   return res.slice(0, 4);
 }
+
+/** Servicio del formulario de contacto que corresponde a cada oportunidad. */
+export const SERVICE_FOR: Record<string, string> = {
+  Web: 'Web',
+  Automatización: 'Automatización e IA',
+  Producto: 'Producto digital',
+  Consultoría: 'Consultoría',
+};
 
 /** "tu comercio", "tu negocio de servicios"… para personalizar el titular. */
 export const BIZ_LABEL: Record<string, string> = {
   Comercio: 'tu comercio',
   Servicios: 'tu negocio de servicios',
-  Producción: 'tu negocio de producción',
+  'Fabrico o produzco': 'tu negocio',
   'Startup o idea': 'tu idea',
   Institución: 'tu institución',
 };

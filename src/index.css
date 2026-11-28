@@ -277,3 +277,8 @@ button:disabled { cursor: not-allowed; }
 /* Servicios en móvil: carrusel sin barra visible */
 .svc-scroller { scrollbar-width: none; scroll-padding-inline: 1rem; overscroll-behavior-x: contain; }
 .svc-scroller::-webkit-scrollbar { display: none; }
+
+/* Diagnóstico: cada oportunidad entra deslizándose al aparecer */
+.diag-item { animation: diag-in .5s cubic-bezier(.22,1,.36,1) both; }
+@keyframes diag-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .diag-item { animation: none; } }

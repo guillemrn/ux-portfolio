@@ -27,8 +27,11 @@ const Route: React.FC<{ href: string; title: string; detail: string; external?: 
   </a>
 );
 
-export const Contact: React.FC<{ prefill?: string }> = ({ prefill }) => {
-  const [form, setForm] = useState({ name: '', email: '', service: '' });
+export const Contact: React.FC<{ prefill?: string; prefillService?: string }> = ({ prefill, prefillService }) => {
+  const [form, setForm] = useState({ name: '', email: '' });
+  // null = aún no elige; usamos el servicio sugerido por el diagnóstico si existe.
+  const [picked, setPicked] = useState<string | null>(null);
+  const chosen = picked ?? prefillService ?? '';
   // null = el visitante aún no escribe; mostramos lo que eligió en "¿Te suena?" o el diagnóstico.
   const [typed, setTyped] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>('idle');
@@ -37,7 +40,7 @@ export const Contact: React.FC<{ prefill?: string }> = ({ prefill }) => {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const service = form.service || 'Aún no lo sé';
+    const service = chosen || 'Aún no lo sé';
     const subject = `Proyecto: ${service} · ${form.name}`;
     const body = `Nombre: ${form.name}\nCorreo: ${form.email}\nServicio: ${service}\n\n${message}`;
     if (!CONTACT.leadsEndpoint) {
@@ -112,13 +115,13 @@ export const Contact: React.FC<{ prefill?: string }> = ({ prefill }) => {
                   <legend className={label}>¿En qué te ayudo?</legend>
                   <div className="flex flex-wrap gap-2">
                     {SERVICE_OPTIONS.map((o) => {
-                      const on = form.service === o;
+                      const on = chosen === o;
                       return (
                         <button
                           key={o}
                           type="button"
                           aria-pressed={on}
-                          onClick={() => setForm({ ...form, service: on ? '' : o })}
+                          onClick={() => setPicked(on ? '' : o)}
                           className={`min-h-11 rounded-full border px-4 text-[15px] transition-colors duration-300 ${
                             on ? 'border-aura-ink bg-aura-ink text-white' : 'border-aura-rule text-aura-ink hover:border-aura-ink'
                           }`}
