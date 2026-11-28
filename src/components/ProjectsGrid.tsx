@@ -6,7 +6,7 @@ export const PROJECTS: ProjectData[] = [
     {
         id: 'artisan',
         category: 'SaaS / Small Business',
-        title: 'Artisan: De Excel a herramienta para emprendedores',
+        title: 'Grofit: De Excel a herramienta para emprendedores',
         description: 'Producto activo para registrar ventas, gastos e inventario y entender mejor cómo funciona un pequeño negocio.',
         imageUrl: '/projects/artisan/dashboard-demo.png',
         signal: 'Product Strategy, IA, Supabase',

@@ -36,7 +36,7 @@ Confirmed CV facts:
 - Standardized a library of more than 30 reusable components at Fortia.
 - Worked with Product Owners, Engineering, and QA on end-to-end product solutions.
 - Experience with HEART, accessibility (WCAG), design systems, dashboards, data visualization, Hotjar, Figma, Miro, Jira, Git, HTML, CSS, JavaScript, Tailwind CSS, Supabase, Claude, Gemini, and ChatGPT.
-- Artisan is a Product Design & Development project for sales, inventory, and metrics for small producers.
+- Grofit (formerly Artisan; route id still `artisan`) is a Product Design & Development project for sales, inventory, and metrics for small producers.
 
 ## Brand Commitments
 

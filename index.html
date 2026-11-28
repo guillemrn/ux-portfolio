@@ -6,58 +6,85 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Basic SEO -->
-  <title>Guillermo Moreno | Product Designer & Builder</title>
+  <!-- SEO básico -->
+  <title>Guillermo Moreno · Sitios web, automatización y apps</title>
   <meta name="description"
-    content="Product Designer que diseña y construye productos digitales para SaaS, B2B, comunidades y herramientas con IA." />
-  <meta name="keywords"
-    content="Guillermo Moreno, Product Designer, Product Builder, UX/UI, SaaS, B2B, LegalTech, Diseño de Producto, guillermoml, guillermoml.com" />
+    content="Diseño y construyo sitios web, automatizaciones y apps para negocios locales y pymes. Diagnóstico gratis y trato directo conmigo, desde Jalisco, México." />
   <meta name="author" content="Guillermo Moreno" />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#07100c" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#0D0B16" />
+  <link rel="preload" href="/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/Fraunces-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="canonical" href="https://guillermoml.com/" />
 
-  <!-- Open Graph / Facebook -->
+  <!-- Open Graph -->
   <meta property="og:locale" content="es_MX" />
   <meta property="og:site_name" content="Guillermo Moreno" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://guillermoml.com/" />
-  <meta property="og:title" content="Guillermo Moreno | Product Designer & Builder" />
+  <meta property="og:title" content="Guillermo Moreno · Sitios web, automatización y apps" />
   <meta property="og:description"
-    content="Product Designer que diseña y construye productos digitales para SaaS, B2B, comunidades y herramientas con IA." />
-  <meta property="og:image" content="https://guillermoml.com/og-image.png" />
+    content="Diseño y construyo sitios web, automatizaciones y apps para negocios locales y pymes. Diagnóstico gratis y trato directo conmigo, desde Jalisco, México." />
+  <meta property="og:image" content="https://guillermoml.com/og-home.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Guillermo Moreno, Product Designer & Builder" />
+  <meta property="og:image:alt" content="Tecnología que trabaja para tu negocio. Guillermo Moreno, sitios web, automatizaciones y apps." />
 
-  <!-- Twitter -->
+  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Guillermo Moreno | Product Designer & Builder" />
+  <meta name="twitter:title" content="Guillermo Moreno · Sitios web, automatización y apps" />
   <meta name="twitter:description"
-    content="Product Designer que diseña y construye productos digitales para SaaS, B2B, comunidades y herramientas con IA." />
-  <meta name="twitter:image" content="https://guillermoml.com/og-image.png" />
-  <meta name="twitter:image:alt" content="Guillermo Moreno, Product Designer & Builder" />
+    content="Diseño y construyo sitios web, automatizaciones y apps para negocios locales y pymes. Diagnóstico gratis y trato directo conmigo, desde Jalisco, México." />
+  <meta name="twitter:image" content="https://guillermoml.com/og-home.jpg" />
+  <meta name="twitter:image:alt" content="Tecnología que trabaja para tu negocio. Guillermo Moreno, sitios web, automatizaciones y apps." />
 
   <script type="application/ld+json" id="portfolio-structured-data">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Guillermo Moreno",
-      "jobTitle": "Product Designer & Builder",
-      "url": "https://guillermoml.com/",
-      "image": "https://guillermoml.com/og-image.png",
-      "knowsAbout": [
-        "Product Design",
-        "UX/UI",
-        "Design Systems",
-        "SaaS",
-        "B2B",
-        "Accessibility",
-        "Frontend",
-        "AI-assisted prototyping"
-      ],
-      "sameAs": [
-        "https://linkedin.com/in/guillemrn"
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://guillermoml.com/#guillermo",
+          "name": "Guillermo Moreno",
+          "jobTitle": "Diseñador de producto y desarrollador",
+          "url": "https://guillermoml.com/",
+          "image": "https://guillermoml.com/guillermo.webp",
+          "email": "mailto:hola@guillermoml.com",
+          "address": { "@type": "PostalAddress", "addressRegion": "Jalisco", "addressCountry": "MX" },
+          "knowsAbout": ["Diseño web", "Automatización de procesos", "Inteligencia artificial aplicada", "Diseño de producto", "UX/UI", "Desarrollo frontend"],
+          "sameAs": ["https://linkedin.com/in/guillemrn", "https://www.instagram.com/guillermomrnl/"]
+        },
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://guillermoml.com/#servicio",
+          "name": "Guillermo Moreno",
+          "url": "https://guillermoml.com/",
+          "image": "https://guillermoml.com/og-home.jpg",
+          "description": "Diseño y construyo sitios web, automatizaciones y apps para negocios locales y pymes. Diagnóstico gratis y trato directo conmigo, desde Jalisco, México.",
+          "founder": { "@id": "https://guillermoml.com/#guillermo" },
+          "areaServed": [{ "@type": "State", "name": "Jalisco" }, { "@type": "Country", "name": "México" }],
+          "address": { "@type": "PostalAddress", "addressRegion": "Jalisco", "addressCountry": "MX" },
+          "email": "mailto:hola@guillermoml.com",
+          "knowsLanguage": "es",
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Servicios",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sitios web", "description": "Landing pages, sitios, catálogos y rediseños." } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automatización e IA", "description": "Procesos, integraciones, IA y dashboards." } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Productos digitales", "description": "UX/UI, apps web, MVP y validación." } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consultoría", "description": "Estrategia, digitalización, IA y acompañamiento." } }
+            ]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://guillermoml.com/#web",
+          "url": "https://guillermoml.com/",
+          "name": "Guillermo Moreno",
+          "inLanguage": "es-MX",
+          "publisher": { "@id": "https://guillermoml.com/#guillermo" }
+        }
       ]
     }
   </script>
@@ -65,14 +92,6 @@
 </head>
 
 <body>
-  <!--
-  THESIS: Portfolio as product-instrument panel, refusing the generic centered creative portfolio.
-  OWN-WORLD: Matte near-black surfaces, calibrated luminous green, white instrument markings, compact panels and image-led evidence.
-  STORY: A visitor sees Guillermo as a designer who clarifies risk, systems and conversion, then opens work or contacts him.
-  FIRST VIEWPORT: Left proof-led statement and actions, right portrait plus three calibrated practice signals, projects visible immediately below.
-  FORM: Direction 5 from seed 7e0da31a, instrument cross-check world translated into a portfolio experience.
-  FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
-  -->
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

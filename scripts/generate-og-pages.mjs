@@ -8,11 +8,11 @@ const INDEX_PATH = path.join(DIST_DIR, 'index.html');
 
 const PROJECTS = {
   artisan: {
-    title: 'Artisan | Caso de estudio SaaS para pequeños negocios - Guillermo Moreno',
+    title: 'Grofit | Caso de estudio SaaS para pequeños negocios - Guillermo Moreno',
     description:
-      'Caso de estudio de Artisan, una plataforma para registrar ventas, gastos e inventario, nacida de un problema propio y llevada a producto activo para emprendedores.',
-    image: '/projects/artisan/dashboard-demo.png',
-    alt: 'Dashboard de Artisan con datos demo',
+      'Caso de estudio de Grofit, una plataforma para registrar ventas, gastos e inventario, nacida de un problema propio y llevada a producto activo para emprendedores.',
+    image: '/projects/grofit/og-grofit.jpg',
+    alt: 'Dashboard de Grofit con datos demo',
   },
   trustlens: {
     title: 'TrustLens | Caso de estudio LegalTech con IA - Guillermo Moreno',
@@ -28,11 +28,18 @@ const PROJECTS = {
     image: '/projects/maternar/Home - Dark theme.png',
     alt: 'Interfaz de Maternar en modo oscuro',
   },
+  sgcities: {
+    title: 'SG Cities | Caso de estudio de rediseño web - Guillermo Moreno',
+    description:
+      'Caso de estudio del rediseño del sitio de SG Cities, una firma de Guadalajara que acompaña proyectos urbanos, de infraestructura y de construcción.',
+    image: '/projects/sgcities/og-sgcities.jpg',
+    alt: 'Portada del sitio de SG Cities con obras reales',
+  },
   ecovis: {
     title: 'Ecovis México | Caso de estudio B2B en Webflow - Guillermo Moreno',
     description:
       'Caso de estudio de Ecovis México, rediseño de un sitio B2B en Webflow para unificar la experiencia, comunicar valor comercial y facilitar el contacto con prospectos.',
-    image: '/projects/ecovis/b2b-leads.png',
+    image: '/projects/ecovis/ecovis-hero.webp',
     alt: 'Rediseño del sitio de Ecovis México',
   },
 };
@@ -46,7 +53,7 @@ const escapeHtml = (value) =>
 
 const absoluteUrl = (value) => {
   if (value.startsWith('http')) return value;
-  return `${SITE_URL}${value.startsWith('/') ? value : `/${value}`}`;
+  return encodeURI(`${SITE_URL}${value.startsWith('/') ? value : `/${value}`}`);
 };
 
 const replaceTag = (html, selector, replacement) => {

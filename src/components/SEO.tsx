@@ -1,152 +1,181 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { PROJECTS_DATA } from './CaseStudy';
+import { CASE_THEMES } from '../data/caseThemes';
+import { FAQS } from '../data/site';
 
+// Mantener alineado con index.html (versión sin JavaScript) y scripts/generate-og-pages.mjs.
 const SITE_URL = 'https://guillermoml.com';
 const SITE_NAME = 'Guillermo Moreno';
-const LINKEDIN_URL = 'https://linkedin.com/in/guillemrn';
-const DEFAULT_TITLE = 'Guillermo Moreno | Product Designer & Builder';
+const DEFAULT_TITLE = 'Guillermo Moreno · Sitios web, automatización y apps';
 const DEFAULT_DESCRIPTION =
-    'Product Designer que diseña y construye productos digitales para SaaS, B2B, comunidades y herramientas con IA.';
-const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
+  'Diseño y construyo sitios web, automatizaciones y apps para negocios locales y pymes. Diagnóstico gratis y trato directo conmigo, desde Jalisco, México.';
+const DEFAULT_IMAGE = `${SITE_URL}/og-home.jpg`;
+const DEFAULT_ALT = 'Tecnología que trabaja para tu negocio. Guillermo Moreno, sitios web, automatizaciones y apps.';
+const THEME = '#0D0B16';
 
-const absoluteImageUrl = (image?: string) => {
-    if (!image) return DEFAULT_IMAGE;
-    if (image.startsWith('http')) return image;
-    return `${SITE_URL}${image.startsWith('/') ? image : `/${image}`}`;
+const absoluteUrl = (path?: string) => {
+  if (!path) return DEFAULT_IMAGE;
+  if (path.startsWith('http')) return path;
+  return encodeURI(`${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`);
 };
 
-const normalizeDescription = (text: string) => {
-    const cleanText = text.replace(/\s+/g, ' ').trim();
-    return cleanText.length > 158 ? `${cleanText.slice(0, 155).trim()}...` : cleanText;
+const clip = (text: string, max = 158) => {
+  const t = text.replace(/\s+/g, ' ').trim();
+  return t.length > max ? `${t.slice(0, max - 1).replace(/[\s,.;:]+\S*$/, '')}…` : t;
 };
 
 const setMeta = (attribute: 'name' | 'property', key: string, content: string) => {
-    let meta = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
-
-    if (!meta) {
-        meta = document.createElement('meta');
-        meta.setAttribute(attribute, key);
-        document.head.appendChild(meta);
-    }
-
-    meta.setAttribute('content', content);
+  let meta = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.setAttribute(attribute, key);
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', content);
 };
 
 const setCanonical = (href: string) => {
-    let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-
-    if (!link) {
-        link = document.createElement('link');
-        link.setAttribute('rel', 'canonical');
-        document.head.appendChild(link);
-    }
-
-    link.setAttribute('href', href);
+  let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement('link');
+    link.setAttribute('rel', 'canonical');
+    document.head.appendChild(link);
+  }
+  link.setAttribute('href', href);
 };
 
 const setStructuredData = (data: Record<string, unknown>) => {
-    const id = 'portfolio-structured-data';
-    let script = document.getElementById(id) as HTMLScriptElement | null;
+  const id = 'portfolio-structured-data';
+  let script = document.getElementById(id) as HTMLScriptElement | null;
+  if (!script) {
+    script = document.createElement('script');
+    script.id = id;
+    script.type = 'application/ld+json';
+    document.head.appendChild(script);
+  }
+  script.textContent = JSON.stringify(data);
+};
 
-    if (!script) {
-        script = document.createElement('script');
-        script.id = id;
-        script.type = 'application/ld+json';
-        document.head.appendChild(script);
-    }
+const PERSON = {
+  '@type': 'Person',
+  '@id': `${SITE_URL}/#guillermo`,
+  name: 'Guillermo Moreno',
+  jobTitle: 'Diseñador de producto y desarrollador',
+  url: `${SITE_URL}/`,
+  image: `${SITE_URL}/guillermo.webp`,
+  email: 'mailto:hola@guillermoml.com',
+  address: { '@type': 'PostalAddress', addressRegion: 'Jalisco', addressCountry: 'MX' },
+  knowsAbout: ['Diseño web', 'Automatización de procesos', 'Inteligencia artificial aplicada', 'Diseño de producto', 'UX/UI', 'Desarrollo frontend'],
+  sameAs: ['https://linkedin.com/in/guillemrn', 'https://www.instagram.com/guillermomrnl/'],
+};
 
-    script.textContent = JSON.stringify(data);
+const SERVICE = {
+  '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}/#servicio`,
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  image: DEFAULT_IMAGE,
+  description: DEFAULT_DESCRIPTION,
+  founder: { '@id': `${SITE_URL}/#guillermo` },
+  areaServed: [
+    { '@type': 'State', name: 'Jalisco' },
+    { '@type': 'Country', name: 'México' },
+  ],
+  address: { '@type': 'PostalAddress', addressRegion: 'Jalisco', addressCountry: 'MX' },
+  email: 'mailto:hola@guillermoml.com',
+  knowsLanguage: 'es',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios',
+    itemListElement: [
+      ['Sitios web', 'Landing pages, sitios, catálogos y rediseños.'],
+      ['Automatización e IA', 'Procesos, integraciones, IA y dashboards.'],
+      ['Productos digitales', 'UX/UI, apps web, MVP y validación.'],
+      ['Consultoría', 'Estrategia, digitalización, IA y acompañamiento.'],
+    ].map(([name, description]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description } })),
+  },
 };
 
 export const SEO: React.FC = () => {
-    const { pathname } = useLocation();
+  const { pathname } = useLocation();
 
-    useEffect(() => {
-        const projectMatch = pathname.match(/^\/project\/([^/]+)/);
-        const projectId = projectMatch?.[1];
-        const project = projectId ? PROJECTS_DATA[projectId] : null;
-        const canonicalPath = pathname === '/' ? '/' : pathname;
-        const canonicalUrl = `${SITE_URL}${canonicalPath}`;
+  useEffect(() => {
+    const projectId = pathname.match(/^\/project\/([^/]+)/)?.[1];
+    const project = projectId ? PROJECTS_DATA[projectId] : null;
+    const theme = projectId ? CASE_THEMES[projectId] : null;
+    const url = `${SITE_URL}${pathname === '/' ? '/' : pathname}`;
 
-        const title = project
-            ? `${project.seo?.title || project.title} - Guillermo Moreno`
-            : DEFAULT_TITLE;
-        const description = project
-            ? normalizeDescription(project.seo?.description || `${project.subtitle} ${project.overview} ${project.problem}`)
-            : DEFAULT_DESCRIPTION;
-        const image = absoluteImageUrl(project?.seo?.image);
-        const type = project ? 'article' : 'website';
+    const title = project ? `${project.seo?.title || project.title} · ${SITE_NAME}` : DEFAULT_TITLE;
+    const description = project ? clip(project.seo?.description || `${project.subtitle} ${project.overview}`) : DEFAULT_DESCRIPTION;
+    const image = project ? absoluteUrl(project.seo?.image || project.heroImage) : DEFAULT_IMAGE;
+    const alt = project ? `Caso de estudio de ${theme?.name ?? project.title}, por Guillermo Moreno` : DEFAULT_ALT;
 
-        document.title = title;
-        setCanonical(canonicalUrl);
+    document.title = title;
+    setCanonical(url);
+    setMeta('name', 'description', description);
+    setMeta('name', 'robots', 'index, follow, max-image-preview:large');
+    setMeta('name', 'author', SITE_NAME);
+    setMeta('name', 'theme-color', THEME);
 
-        setMeta('name', 'description', description);
-        setMeta('name', 'robots', 'index, follow');
-        setMeta('name', 'author', 'Guillermo Moreno');
-        setMeta('name', 'theme-color', '#07100c');
+    setMeta('property', 'og:locale', 'es_MX');
+    setMeta('property', 'og:site_name', SITE_NAME);
+    setMeta('property', 'og:type', project ? 'article' : 'website');
+    setMeta('property', 'og:url', url);
+    setMeta('property', 'og:title', title);
+    setMeta('property', 'og:description', description);
+    setMeta('property', 'og:image', image);
+    setMeta('property', 'og:image:width', '1200');
+    setMeta('property', 'og:image:height', '630');
+    setMeta('property', 'og:image:alt', alt);
 
-        setMeta('property', 'og:locale', 'es_MX');
-        setMeta('property', 'og:site_name', SITE_NAME);
-        setMeta('property', 'og:type', type);
-        setMeta('property', 'og:url', canonicalUrl);
-        setMeta('property', 'og:title', title);
-        setMeta('property', 'og:description', description);
-        setMeta('property', 'og:image', image);
-        setMeta('property', 'og:image:width', '1200');
-        setMeta('property', 'og:image:height', '630');
-        setMeta('property', 'og:image:alt', 'Guillermo Moreno, Product Designer & Builder');
+    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:title', title);
+    setMeta('name', 'twitter:description', description);
+    setMeta('name', 'twitter:image', image);
+    setMeta('name', 'twitter:image:alt', alt);
 
-        setMeta('name', 'twitter:card', 'summary_large_image');
-        setMeta('name', 'twitter:title', title);
-        setMeta('name', 'twitter:description', description);
-        setMeta('name', 'twitter:image', image);
-        setMeta('name', 'twitter:image:alt', 'Guillermo Moreno, Product Designer & Builder');
-
-        setStructuredData(project ? {
-            '@context': 'https://schema.org',
+    if (project) {
+      setStructuredData({
+        '@context': 'https://schema.org',
+        '@graph': [
+          PERSON,
+          {
             '@type': 'CreativeWork',
-            name: project.title,
+            name: theme?.name ?? project.title,
             headline: project.title,
             description,
             image,
-            url: canonicalUrl,
+            url,
             inLanguage: 'es-MX',
-            author: {
-                '@type': 'Person',
-                name: 'Guillermo Moreno',
-                jobTitle: 'Product Designer',
-                url: SITE_URL,
-            },
+            author: { '@id': `${SITE_URL}/#guillermo` },
             about: project.metadata.Industry,
-            keywords: [
-                'Product Design',
-                'UX/UI',
-                project.metadata.Industry,
-                project.metadata.Deliverables,
-            ].filter(Boolean),
-        } : {
-            '@context': 'https://schema.org',
-            '@type': 'Person',
-            name: 'Guillermo Moreno',
-            jobTitle: 'Product Designer',
-            url: SITE_URL,
-            image,
-            knowsAbout: [
-                'Product Design',
-                'UX/UI',
-                'Design Systems',
-                'SaaS',
-                'B2B',
-                'Accessibility',
-                'Frontend',
-                'AI-assisted prototyping',
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Trabajo', item: `${SITE_URL}/#trabajo` },
+              { '@type': 'ListItem', position: 3, name: theme?.name ?? project.title, item: url },
             ],
-            sameAs: [
-                LINKEDIN_URL,
-            ],
-        });
-    }, [pathname]);
+          },
+        ],
+      });
+    } else {
+      setStructuredData({
+        '@context': 'https://schema.org',
+        '@graph': [
+          PERSON,
+          SERVICE,
+          { '@type': 'WebSite', '@id': `${SITE_URL}/#web`, url: `${SITE_URL}/`, name: SITE_NAME, inLanguage: 'es-MX', publisher: { '@id': `${SITE_URL}/#guillermo` } },
+          {
+            '@type': 'FAQPage',
+            mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+          },
+        ],
+      });
+    }
+  }, [pathname]);
 
-    return null;
+  return null;
 };

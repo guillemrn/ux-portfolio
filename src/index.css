@@ -1,5 +1,29 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/Fraunces-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/Fraunces-Variable-Italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 @theme {
   --color-brand-panel: #0f1512;
   --color-brand-panel-soft: #17211d;
@@ -10,6 +34,18 @@
   --color-brand-accent: #9BFF72;
   --color-brand-amber: #f0b35b;
   --font-sans: "Aptos", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+
+  /* Aura */
+  --color-aura-bg: #F7F6F3;
+  --color-aura-ink: #0D0B16;
+  --color-aura-muted: #5E5B6B;
+  --color-aura-rule: #E2DFD8;
+  --color-aura-orange: #FF6A3D;
+  --color-aura-pink: #FF4F8B;
+  --color-aura-violet: #7B5CFF;
+  --color-aura-blue: #3D6BFF;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-aura: "Satoshi", "Helvetica Neue", Arial, system-ui, sans-serif;
 }
 
 @layer base {
@@ -47,3 +83,178 @@
   }
 }
 
+
+/* ---------- Aura ---------- */
+.aura-page {
+  background: var(--color-aura-bg);
+  color: var(--color-aura-ink);
+  font-family: var(--font-aura);
+}
+.aura-page ::selection { background: var(--color-aura-pink); color: #fff; }
+.aura-page :focus-visible {
+  outline: 2px solid var(--color-aura-violet);
+  outline-offset: 3px;
+  --tw-ring-shadow: 0 0 #0000;
+  box-shadow: none;
+}
+.aura-page h1, .aura-page h2, .aura-page h3, .aura-page .font-serif {
+  color: inherit;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  /* Fraunces: suave y sin "wonk" en redondas; la itálica sí lleva su carácter. */
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+}
+.aura-page :is(h1, h2, h3, .font-serif) :is(em, .italic),
+.aura-page .font-serif.italic {
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+.aura-night { background: var(--color-aura-ink); color: #fff; }
+
+.aura-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  pointer-events: none;
+  will-change: transform;
+}
+.aura-drift { animation: aura-drift 14s ease-in-out infinite alternate; }
+@keyframes aura-drift {
+  0%   { transform: translate(-50%, -50%) translate(0, 0) scale(1); }
+  50%  { transform: translate(-50%, -50%) translate(4%, -3%) scale(1.06); }
+  100% { transform: translate(-50%, -50%) translate(-3%, 4%) scale(0.96); }
+}
+.aura-grain {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+@media (prefers-reduced-motion: reduce) {
+  .aura-drift { animation: none; transform: translate(-50%, -50%); }
+}
+
+/* ---------- Servicios: ilustraciones que siguen al cursor ---------- */
+.svc { --mx: .5; --my: .5; }
+.svc-orb {
+  position: absolute; inset: 0; pointer-events: none;
+  transform: translate(calc((var(--mx) - .5) * 40%), calc((var(--my) - .5) * 40%));
+  transition: transform .9s cubic-bezier(.22,1,.36,1);
+}
+.svc-orb > .aura-orb { left: 70% !important; top: 20% !important; }
+.svc:nth-child(2n) .svc-orb > .aura-orb { left: 20% !important; top: 75% !important; }
+.svc-art {
+  transform: translate(calc((var(--mx) - .5) * 18px), calc((var(--my) - .5) * 14px));
+  transition: transform .6s cubic-bezier(.22,1,.36,1);
+}
+.sa-web { perspective: 700px; }
+.sa-web svg {
+  transform: rotateY(calc((var(--mx) - .5) * 18deg)) rotateX(calc((.5 - var(--my)) * 14deg));
+  transition: transform .6s cubic-bezier(.22,1,.36,1);
+}
+.sa-web-cta { transition: opacity .3s; }
+.svc:hover .sa-web-cta { animation: sa-blink 1.6s ease-in-out infinite; }
+@keyframes sa-blink { 50% { opacity: .55; } }
+
+.sa-auto { position: relative; height: 170px; }
+.sa-auto svg { position: absolute; inset: 0; height: 100%; }
+.sa-flow { animation: sa-dash 2.4s linear infinite; }
+.svc:hover .sa-flow { animation-duration: .9s; stroke: #fff; }
+@keyframes sa-dash { to { stroke-dashoffset: -56; } }
+.sa-node {
+  position: absolute; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  transform: translate(calc((var(--mx) - .5) * var(--d)), calc((var(--my) - .5) * var(--d)));
+  transition: transform .6s cubic-bezier(.22,1,.36,1), background .3s, color .3s;
+}
+.sa-node-on, .svc:hover .sa-node:last-of-type { background: #fff; color: #0D0B16; }
+
+.sa-prod { position: relative; height: 180px; display: flex; justify-content: center; align-items: center; }
+.sa-screen {
+  position: absolute; display: flex; flex-direction: column; width: 96px; height: 160px; padding: 12px;
+  box-sizing: border-box; border-radius: 18px; background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.28); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transform: translateX(calc(var(--i) * 26px)) rotate(calc(var(--i) * 6deg));
+  transition: transform .6s cubic-bezier(.22,1,.36,1);
+}
+.svc:hover .sa-screen {
+  transform: translateX(calc(var(--i) * 70px + (var(--mx) - .5) * 20px)) rotate(calc(var(--i) * 10deg)) translateY(calc(var(--i) * var(--i) * 10px));
+}
+
+.sa-route-path { stroke-dasharray: 1; stroke-dashoffset: .62; transition: stroke-dashoffset 1.2s cubic-bezier(.22,1,.36,1); }
+.svc:hover .sa-route-path { stroke-dashoffset: 0; }
+.sa-stop circle { transition: transform .4s; transform-box: fill-box; transform-origin: center; }
+.svc:hover .sa-stop:last-child circle { animation: sa-pulse 1.4s ease-in-out infinite; }
+@keyframes sa-pulse { 50% { transform: scale(1.25); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-orb, .svc-art, .sa-web svg, .sa-node, .sa-screen { transition: none; transform: none; }
+  .sa-flow, .svc:hover .sa-flow, .svc:hover .sa-web-cta, .svc:hover .sa-stop:last-child circle { animation: none; }
+  .sa-route-path { transition: none; stroke-dashoffset: 0; }
+}
+
+/* ---------- Hero: aura que sigue al cursor y palabra que rota ---------- */
+.hero-box { --hx: .62; --hy: .55; }
+.hero-orb {
+  position: absolute; inset: 0; pointer-events: none;
+  transform: translate(calc((var(--hx) - .5) * 100%), calc((var(--hy) - .5) * 100%));
+  transition: transform 1.6s cubic-bezier(.16,1,.3,1);
+}
+.hero-word-slot { overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.hero-word { animation: hero-word-in .7s cubic-bezier(.22,1,.36,1) both; }
+@keyframes hero-word-in {
+  from { opacity: 0; transform: translateY(55%); filter: blur(8px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb { transition: none; transform: translate(12%, 5%); }
+  .hero-word { animation: none; }
+}
+
+/* ---------- Microinteracciones globales: smooth & delightful ---------- */
+/* Tailwind v4 quitó el cursor de mano en botones: lo devolvemos. */
+button:not(:disabled), [role="button"], select, summary, label:has(input[type="checkbox"]) { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+.aura-page a, .aura-page button {
+  -webkit-tap-highlight-color: transparent;
+  transition-timing-function: cubic-bezier(.22,1,.36,1);
+}
+/* Pulsación: todo lo que tiene forma de píldora o círculo se hunde un poco al tocarlo. */
+.aura-page a.rounded-full, .aura-page button.rounded-full, .aura-page .faq-q {
+  transition-property: transform, background-color, color, border-color, box-shadow, opacity;
+  transition-duration: .35s;
+}
+.aura-page a.rounded-full:active, .aura-page button.rounded-full:active { transform: scale(.96); transition-duration: .1s; }
+
+/* Foco visible que aparece suave. */
+.aura-page :focus-visible { transition: outline-offset .2s; }
+
+/* FAQ: se abre deslizando la altura, sin saltos. */
+.faq-a { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .55s cubic-bezier(.22,1,.36,1), opacity .4s ease; }
+.faq-a[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+.faq-a > div { min-height: 0; }
+
+/* Las secciones aparecen suavemente al entrar en pantalla (solo navegadores que lo soportan, sin JS). */
+@supports (animation-timeline: view()) {
+  .reveal { animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+  @keyframes reveal-in { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+}
+
+/* Enlaces de texto: el subrayado entra deslizándose. */
+.aura-page .link-slide { background: linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s cubic-bezier(.22,1,.36,1); }
+.aura-page .link-slide:hover { background-size: 100% 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-a { transition: none; }
+  .reveal { animation: none !important; }
+  .aura-page a.rounded-full:active, .aura-page button.rounded-full:active { transform: none; }
+}
+
+/* Contacto: el check de enviado aparece con un pequeño rebote. */
+.contact-check { animation: contact-pop .6s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes contact-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .contact-check { animation: none; } }
