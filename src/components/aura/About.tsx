@@ -1,8 +1,8 @@
 import { Orb, Grain } from './Aura';
 import { CONTACT } from '../../data/site';
 
-const BUILD = ['Diseño de producto y UX/UI', 'Desarrollo frontend asistido por IA', 'Más de 5 años diseñando software para empresas'];
-const USE = ['Vendo productos físicos con Almara', 'Llevo puntos de venta, costos e inventario', 'Creo herramientas para problemas que vivo'];
+const BUILD = ['Diseño de producto y UX/UI', 'Frontend con IA', 'Más de 5 años diseñando software'];
+const USE = ['Vendo productos con Almara', 'Llevo ventas, costos e inventario', 'Creo herramientas para lo que vivo'];
 
 const Side: React.FC<{ n: string; title: string; items: string[]; dot: string }> = ({ n, title, items, dot }) => (
   <div className="border-t border-aura-ink pt-5">
@@ -57,10 +57,8 @@ export const About: React.FC = () => (
           Entiendo tu negocio porque <em className="italic text-aura-pink">también tengo uno.</em>
         </h2>
         <p className="mt-8 max-w-[52ch] text-[clamp(18px,1.4vw,20px)] leading-[1.5]">
-          Soy diseñador de producto, desarrollador y emprendedor. Llevo más de cinco años creando productos digitales y, en
-          paralelo, mis propios negocios.
+          Diseñador de producto, desarrollador y emprendedor. <span className="text-aura-muted">Veo la tecnología desde dos lados:</span>
         </p>
-        <p className="mt-4 max-w-[52ch] text-[clamp(18px,1.4vw,20px)] leading-[1.5] text-aura-muted">Por eso veo la tecnología desde dos lados:</p>
 
         <div className="mt-8 grid gap-8 sm:grid-cols-2">
           <Side n="01" title="La construyo" items={BUILD} dot="#7B5CFF" />

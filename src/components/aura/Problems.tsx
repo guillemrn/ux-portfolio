@@ -52,7 +52,7 @@ export const Problems: React.FC<{ onPick?: (message: string) => void }> = ({ onP
           <h2 id="problemas-t" className="mt-4 max-w-[14ch] text-[clamp(44px,5.4vw,80px)] leading-[0.95]">
             Dime qué te frena. <em className="italic text-aura-violet">Te digo qué haría.</em>
           </h2>
-          <p className="mt-5 text-[17px] text-aura-muted">Elige la que más se parezca a tu día.</p>
+          <p className="mt-5 text-[17px] text-aura-muted">Elige una.</p>
 
           <ul className="mt-8 border-t border-aura-rule" role="list">
             {PROBLEMS.map((item, i) => {
@@ -80,7 +80,7 @@ export const Problems: React.FC<{ onPick?: (message: string) => void }> = ({ onP
                   {on && (
                     <div className="border-b border-aura-rule pb-6 pt-1 lg:hidden">
                       <div className="rounded-[20px] border border-aura-rule bg-white p-5">
-                        <p className="text-[13px] text-aura-muted">Esto es lo que te propondría</p>
+                        <p className="text-[13px] text-aura-muted">Lo que haría</p>
                         <p className="mt-2 font-serif text-[26px] leading-[1.05]">{item.title}</p>
                         <p className="mt-2 text-[16px] leading-snug text-aura-muted">{item.reply}</p>
                         <div className="mt-5">
@@ -105,7 +105,7 @@ export const Problems: React.FC<{ onPick?: (message: string) => void }> = ({ onP
               <img src="/guillermo.webp" alt="" className="h-11 w-11 rounded-full object-cover" />
               <div>
                 <p className="text-[16px] font-semibold leading-tight">Guillermo</p>
-                <p className="text-[13px] text-white/65">Esto es lo que te propondría</p>
+                <p className="text-[13px] text-white/65">Lo que haría</p>
               </div>
             </div>
 

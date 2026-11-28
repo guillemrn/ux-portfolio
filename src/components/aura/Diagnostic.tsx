@@ -20,10 +20,7 @@ export const Diagnostic: React.FC<{ onResult?: (r: DiagnosisResult) => void }> =
   const results = getOpportunities(answers);
   const who = (answers.biz && BIZ_LABEL[answers.biz]) || 'tu negocio';
   const n = results.length;
-  const headline =
-    n === 0
-      ? `Tu ${who.replace('tu ', '')} va por buen camino.`
-      : `Identifiqué ${n === 1 ? 'una oportunidad' : `${n} oportunidades`} para ${who}.`;
+  const headline = n === 0 ? 'Vas por buen camino.' : `${n === 1 ? 'Una oportunidad' : `${n} oportunidades`} para ${who}.`;
 
   const pick = (q: Question, value: string) => {
     setStatus('idle');
@@ -98,9 +95,9 @@ export const Diagnostic: React.FC<{ onResult?: (r: DiagnosisResult) => void }> =
 
         <div className="relative grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div>
-            <p className="text-[14px] text-white/60">4 preguntas · 1 minuto · Gratis</p>
+            <p className="text-[14px] text-white/60">Diagnóstico gratis · 1 minuto</p>
             <h2 id="diag-t" className="mt-4 max-w-[16ch] text-[clamp(40px,5vw,76px)] leading-[0.98]">
-              ¿Cómo puede la tecnología ayudar a tu negocio?
+              Descubre por dónde <em className="italic">empezar.</em>
             </h2>
 
             <div className="mt-10 space-y-8">
@@ -117,7 +114,7 @@ export const Diagnostic: React.FC<{ onResult?: (r: DiagnosisResult) => void }> =
                         {ok ? '✓' : qi + 1}
                       </span>
                       {q.q}
-                      {q.multi && <span className="text-[14px] font-normal text-white/55">Elige las que apliquen</span>}
+                      {q.multi && <span className="text-[14px] font-normal text-white/55">Varias</span>}
                     </legend>
                     <div className="flex flex-wrap gap-2">
                       {q.options.map((o) => {
@@ -148,7 +145,7 @@ export const Diagnostic: React.FC<{ onResult?: (r: DiagnosisResult) => void }> =
           <div className="lg:sticky lg:top-8 lg:self-start">
             <div className="rounded-[20px] bg-white p-6 text-aura-ink sm:p-8" aria-live="polite">
               <div className="flex items-baseline justify-between gap-4">
-                <p className="text-[14px] text-aura-muted">Tu diagnóstico</p>
+                <p className="text-[14px] text-aura-muted">Tu plan</p>
                 <span className="text-[14px] text-aura-muted">{answered}/4</span>
               </div>
               <div className="mt-3 flex gap-1.5" aria-hidden="true">
@@ -157,41 +154,33 @@ export const Diagnostic: React.FC<{ onResult?: (r: DiagnosisResult) => void }> =
                 ))}
               </div>
 
-              <p className="mt-5 font-serif text-[clamp(28px,2.6vw,38px)] leading-[1.05]">
-                {done ? headline : n > 0 ? 'Esto ya se ve en tu negocio…' : 'Responde y te muestro qué haría primero.'}
-              </p>
+              {done && <p className="diag-item mt-5 font-serif text-[clamp(28px,2.6vw,38px)] leading-[1.05]">{headline}</p>}
 
               {n > 0 && (
                 <ol className="mt-5 border-t border-aura-rule">
                   {results.map((r, i) => (
-                    <li key={r.title} className="diag-item border-b border-aura-rule py-4">
-                      <div className="flex items-baseline justify-between gap-4">
+                    <li key={r.title} className="diag-item flex items-baseline justify-between gap-4 border-b border-aura-rule py-3.5">
+                      <span>
                         <span className="font-serif text-[22px] leading-tight sm:text-[24px]">{r.title}</span>
-                        <span className={`shrink-0 text-[13px] ${i === 0 && done ? 'font-semibold text-aura-orange' : 'text-aura-muted'}`}>
-                          {i === 0 && done ? 'Empieza aquí' : r.service}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-[15px] leading-snug text-aura-muted">{r.desc}</p>
+                        <span className="ml-2 text-[15px] text-aura-muted">{r.desc}</span>
+                      </span>
+                      {i === 0 && done && <span className="shrink-0 text-[13px] font-semibold text-aura-orange">Empieza aquí</span>}
                     </li>
                   ))}
                 </ol>
               )}
 
-              {!done && (
-                <p className="mt-5 text-[15px] text-aura-muted">
-                  {`Te ${4 - answered === 1 ? 'falta 1 pregunta' : `faltan ${4 - answered} preguntas`} para ver el diagnóstico completo.`}
-                </p>
-              )}
+              {answered === 0 && <p className="mt-5 text-[15px] text-aura-muted">Aparece mientras respondes.</p>}
 
               {done &&
                 (status === 'sent' ? (
                   <div className="mt-6 rounded-[14px] bg-[#F3F0FF] p-4">
                     <p className="font-semibold">Listo{lead.name ? `, ${lead.name.split(' ')[0]}` : ''}.</p>
-                    <p className="mt-1 text-[15px] text-aura-muted">Reviso tus respuestas y te escribo para verlo juntos.</p>
+                    <p className="mt-1 text-[15px] text-aura-muted">Te escribo pronto.</p>
                   </div>
                 ) : (
                   <form onSubmit={send} className="mt-6 space-y-3">
-                    <p className="text-[16px] font-medium">¿Te lo envío y lo revisamos juntos?</p>
+                    <p className="text-[16px] font-medium">¿Lo revisamos juntos?</p>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block">
                         <span className="sr-only">Nombre</span>
@@ -207,7 +196,7 @@ export const Diagnostic: React.FC<{ onResult?: (r: DiagnosisResult) => void }> =
                       disabled={status === 'sending'}
                       className="group flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-aura-ink px-6 text-[16px] font-semibold text-white disabled:opacity-60"
                     >
-                      {status === 'sending' ? 'Enviando…' : 'Recibir mi diagnóstico'} <Arrow />
+                      {status === 'sending' ? 'Enviando…' : 'Enviármelo'} <Arrow />
                     </button>
                     {wa && (
                       <a
@@ -217,7 +206,7 @@ export const Diagnostic: React.FC<{ onResult?: (r: DiagnosisResult) => void }> =
                         onClick={handOff}
                         className="flex min-h-[52px] w-full items-center justify-center rounded-full border border-aura-rule text-[16px] font-medium hover:border-aura-ink"
                       >
-                        Mándamelo por WhatsApp
+                        Por WhatsApp
                         <span className="sr-only"> (abre WhatsApp)</span>
                       </a>
                     )}
@@ -227,9 +216,9 @@ export const Diagnostic: React.FC<{ onResult?: (r: DiagnosisResult) => void }> =
                       </p>
                     )}
                     <p className="text-center text-[13px] text-aura-muted">
-                      Guía orientativa, no cotización ·{' '}
+                      Sin costo ni compromiso ·{' '}
                       <a href="#contacto" onClick={handOff} className="underline underline-offset-2">
-                        Prefiero escribirte con más detalle
+                        Escríbeme →
                       </a>
                     </p>
                   </form>

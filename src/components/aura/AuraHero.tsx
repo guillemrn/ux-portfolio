@@ -13,9 +13,9 @@ const WORDS = ['negocio', 'tienda', 'taller', 'consultorio', 'restaurante', 'mar
 
 const PROOF = [
   'Más de 5 años creando software',
-  'Diseño + código en una sola persona',
-  'Negocios propios en operación',
-  'Trato directo, sin intermediarios',
+  'Diseño + código',
+  'Negocios propios',
+  'Trato directo',
 ];
 
 export const AuraHero: React.FC = () => {
@@ -133,7 +133,7 @@ export const AuraHero: React.FC = () => {
           </h1>
           <div className="mt-5 flex flex-col gap-6 sm:mt-8 sm:flex-row sm:items-end sm:justify-between">
             <p className="max-w-[36ch] text-[18px] leading-snug text-white/85 sm:text-[21px]">
-              Diseño y construyo sitios, automatizaciones y apps para que vendas más y trabajes menos.
+              Sitios, automatizaciones y apps para que vendas más y trabajes menos.
             </p>
             <div className="grid gap-3 sm:flex sm:flex-wrap">
               <a href="#contacto" className="group inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-[16px] font-semibold text-aura-ink transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(255,106,61,.45)]">

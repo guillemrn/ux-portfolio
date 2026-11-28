@@ -4,9 +4,9 @@ import { Orb, Grain, Arrow } from './Aura';
 /* ---------- Grofit: proyecto principal ---------- */
 
 const GROFIT_STEPS: [string, string][] = [
-  ['El problema', 'Llevaba mi negocio en Excel y capturaba cada venta dos veces.'],
-  ['Lo que construí', 'Una app para registrar ventas, gastos e inventario desde el celular, en el momento.'],
-  ['Hoy', 'Producto activo: lo uso en Almara y ya tiene sus primeros usuarios.'],
+  ['El problema', 'Capturaba cada venta dos veces.'],
+  ['Lo que construí', 'Ventas, gastos e inventario desde el celular.'],
+  ['Hoy', 'En uso en Almara, con sus primeros usuarios.'],
 ];
 const GROFIT_SKILLS = ['Estrategia', 'Investigación', 'UX/UI', 'Desarrollo con IA', 'Analítica'];
 
@@ -112,8 +112,8 @@ const Phrase: React.FC<{ text: string; aura: string }> = ({ text, aura }) => (
 const WORK: WorkItem[] = [
   {
     id: 'maternar', title: 'Maternar', tag: 'Investigación UX', dot: '#FF4F8B', to: '/project/maternar',
-    problem: 'Íbamos a crear una app para donar artículos de bebé.',
-    solution: 'Entrevistas con madres mostraron otra necesidad: comunidad. La propuesta cambió.',
+    problem: 'Iba a ser una app de donaciones.',
+    solution: 'Las entrevistas revelaron otra necesidad: comunidad.',
     skills: ['Investigación', 'Estrategia', 'Prototipo'],
     bg: 'linear-gradient(150deg, #FFE3EE 0%, #FFB3D0 45%, #C9B8FF 100%)', tint: 'rgba(74,22,60,.78)', span: 'lg:col-span-5',
     visual: (
@@ -125,24 +125,24 @@ const WORK: WorkItem[] = [
   },
   {
     id: 'sgcities', title: 'SG Cities', tag: 'Cliente', dot: '#3D6BFF', to: '/project/sgcities',
-    problem: 'El sitio anterior se veía como cualquier inmobiliaria.',
-    solution: 'Una dirección visual de plano técnico, con obra real y su propio mapa de servicios.',
+    problem: 'Parecía una inmobiliaria más.',
+    solution: 'Ahora se ve como su trabajo: planos y obra real.',
     skills: ['Dirección visual', 'UX/UI', 'Desarrollo en Astro'],
     bg: 'linear-gradient(150deg, #2B5A62 0%, #123A42 60%, #0B262C 100%)', tint: 'rgba(11,38,44,.82)', span: 'lg:col-span-7',
     visual: <img src="/projects/sgcities/01-home-hero.webp" alt="" loading="lazy" className={`${shot} left-[8%] top-[12%] w-[110%]`} />,
   },
   {
     id: 'almara', title: 'Almara', tag: 'Negocio propio', dot: '#FF6A3D',
-    problem: 'Mi negocio de cocina artesanal: ventas, entregas y costos todos los días.',
-    solution: 'Ahí aprendí lo que de verdad necesita un negocio. Y de ahí nació Grofit.',
+    problem: 'Ventas, entregas y costos, todos los días.',
+    solution: 'Aquí aprendí lo que necesita un negocio. Y nació Grofit.',
     skills: ['Ventas', 'Operación', 'Puntos de venta'],
     bg: '#2A0F12', tint: 'rgba(42,15,18,.75)', span: 'lg:col-span-7',
     visual: <Phrase text="Cocina artesanal." aura="radial-gradient(circle, #FFD2A8 0%, #FF6A3D 38%, #FF4F8B 60%, rgba(255,79,139,0) 76%)" />,
   },
   {
     id: 'ecovis', title: 'Ecovis México', tag: 'Cliente', dot: '#3D6BFF', to: '/project/ecovis',
-    problem: 'Un sitio fragmentado que no generaba contactos.',
-    solution: 'Rediseño B2B en Webflow. Marketing reportó más prospectos cualificados.',
+    problem: 'Un sitio fragmentado, sin contactos.',
+    solution: 'Rediseño en Webflow. Más prospectos, según su equipo.',
     skills: ['UX/UI', 'Webflow', 'SEO'],
     bg: 'linear-gradient(150deg, #C9D6FF 0%, #6F8FFF 55%, #3D6BFF 100%)', tint: 'rgba(16,26,61,.8)', span: 'lg:col-span-5',
     visual: <img src="/projects/ecovis/ecovis-hero.webp" alt="" loading="lazy" className={`${shot} left-[9%] top-[13%] w-[118%]`} />,
@@ -215,7 +215,7 @@ export const Work: React.FC = () => (
         </h2>
       </div>
       <p className="max-w-[40ch] text-[17px] text-aura-muted lg:justify-self-end">
-        Productos propios y proyectos para clientes. Cada uno empezó con un problema concreto.
+        Cada uno empezó con un problema real.
       </p>
     </div>
 

@@ -8,7 +8,7 @@ const label = 'mb-2 block text-[14px] font-medium text-aura-ink';
 const field =
   'w-full rounded-[14px] border border-aura-rule bg-[#FBFAF8] px-4 py-3.5 text-[16px] text-aura-ink placeholder:text-aura-muted/70 transition-[border-color,box-shadow,background-color] duration-300 hover:border-[#CFCBC2] focus:border-aura-violet focus:bg-white focus:shadow-[0_0_0_4px_rgba(123,92,255,.14)] focus:outline-none';
 
-const STEPS = ['Me cuentas qué necesitas.', 'Te respondo con preguntas o una propuesta.', 'Si hace sentido, agendamos una llamada.'];
+const STEPS = ['Me escribes.', 'Te respondo yo.', 'Si hace sentido, hablamos.'];
 
 const Route: React.FC<{ href: string; title: string; detail: string; external?: boolean }> = ({ href, title, detail, external }) => (
   <a
@@ -77,7 +77,7 @@ export const Contact: React.FC<{ prefill?: string; prefillService?: string }> = 
             <h2 id="contacto-t" className="mt-4 max-w-[10ch] text-[clamp(52px,7vw,112px)] leading-[0.92]">
               Construyamos algo <em className="italic">útil.</em>
             </h2>
-            <p className="mt-6 max-w-[34ch] text-[19px] leading-snug text-white/85">Cuéntame qué necesitas. Te leo y te respondo personalmente.</p>
+            <p className="mt-6 max-w-[34ch] text-[19px] leading-snug text-white/85">Cuéntame qué necesitas.</p>
 
           </div>
 
@@ -92,7 +92,7 @@ export const Contact: React.FC<{ prefill?: string; prefillService?: string }> = 
                 <p className="mt-3 max-w-[40ch] text-[17px] text-aura-muted">
                   {status === 'sent'
                     ? 'Lo leo y te escribo a tu correo.'
-                    : 'Se abrió tu correo con todo escrito. Solo dale enviar.'}
+                    : 'Solo dale enviar en tu correo.'}
                 </p>
                 <button type="button" onClick={() => setStatus('idle')} className="link-slide mt-8 w-fit pb-0.5 text-[15px] text-aura-muted hover:text-aura-ink">
                   {status === 'sent' ? 'Enviar otro mensaje' : 'Volver al formulario'}
@@ -138,7 +138,7 @@ export const Contact: React.FC<{ prefill?: string; prefillService?: string }> = 
                   <textarea
                     required
                     rows={5}
-                    placeholder="Qué hace tu negocio, qué te gustaría lograr y para cuándo."
+                    placeholder="Qué haces y qué quieres lograr."
                     value={message}
                     onChange={(e) => setTyped(e.target.value)}
                     className={`${field} resize-none`}
@@ -181,7 +181,7 @@ export const Contact: React.FC<{ prefill?: string; prefillService?: string }> = 
 
             <div className="mt-auto pt-12">
               <p className="mb-2 text-[14px] text-white/60">¿Prefieres otra vía?</p>
-              <Route href={CONTACT.calendar} external title="Agendar una llamada" detail="Elige un horario en mi calendario" />
+              <Route href={CONTACT.calendar} external title="Agendar una llamada" detail="Elige tu horario" />
               {wa && <Route href={wa} external title="WhatsApp" detail="Escríbeme directo" />}
               <Route href={`mailto:${CONTACT.email}`} title="Correo" detail={CONTACT.email} />
             </div>
