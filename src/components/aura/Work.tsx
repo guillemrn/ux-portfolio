@@ -59,7 +59,7 @@ const Featured: React.FC = () => (
       </div>
     </div>
 
-    <div className="relative order-1 h-[clamp(320px,70vw,480px)] overflow-hidden lg:order-2 lg:h-auto" aria-hidden="true">
+    <div className="relative order-1 h-[clamp(280px,70vw,480px)] overflow-hidden lg:order-2 lg:h-auto" aria-hidden="true">
       {/* Escritorio */}
       <img
         src="/projects/grofit/escritorio-inicio.webp"
@@ -105,7 +105,7 @@ const shot = 'absolute rounded-[14px] shadow-[0_30px_80px_rgba(13,11,22,.28)] tr
 const Phrase: React.FC<{ text: string; aura: string }> = ({ text, aura }) => (
   <>
     <Orb gradient={aura} size="110%" x="45%" y="30%" opacity={0.9} />
-    <p className="absolute inset-x-0 top-[14%] m-0 px-8 text-center font-serif text-[clamp(40px,3.8vw,58px)] italic leading-[1.02] text-white/90">{text}</p>
+    <p className="absolute inset-x-0 top-[34%] m-0 px-8 text-center font-serif text-[clamp(38px,3.8vw,58px)] sm:top-[14%] italic leading-[1.02] text-white/90">{text}</p>
   </>
 );
 
@@ -150,34 +150,38 @@ const WORK: WorkItem[] = [
 ];
 
 const WorkCard: React.FC<{ w: WorkItem }> = ({ w }) => {
+  // Móvil: imagen arriba y texto abajo (sin encimarse). Escritorio: texto sobre la imagen con velo.
   const inner = (
     <>
-      <div className="absolute inset-0" style={{ background: w.bg }} />
-      {w.visual}
-      <Grain />
-      <div
-        className="absolute inset-x-0 bottom-0 h-[66%] backdrop-blur-[26px] [mask-image:linear-gradient(to_bottom,transparent,#000_45%)]"
-        style={{ background: `linear-gradient(to bottom, transparent 0%, ${w.tint} 70%)` }}
-      />
+      <div className="relative h-[260px] shrink-0 overflow-hidden sm:absolute sm:inset-0 sm:h-auto">
+        <div className="absolute inset-0" style={{ background: w.bg }} />
+        {w.visual}
+        <Grain />
+        <div
+          className="absolute inset-x-0 bottom-0 hidden h-[66%] backdrop-blur-[26px] [mask-image:linear-gradient(to_bottom,transparent,#000_45%)] sm:block"
+          style={{ background: `linear-gradient(to bottom, transparent 0%, ${w.tint} 70%)` }}
+        />
+      </div>
       <span className="absolute left-5 top-5 inline-flex h-9 items-center gap-2 rounded-full bg-white px-3.5 text-[14px] font-semibold text-aura-ink shadow-[0_6px_20px_rgba(13,11,22,.12)]">
         <span className="h-2 w-2 rounded-full" style={{ background: w.dot }} />
         {w.tag}
       </span>
-      <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
-        <div className="flex items-end justify-between gap-4">
+      <div className="relative flex-1 p-6 sm:absolute sm:inset-x-0 sm:bottom-0 sm:flex-none sm:p-7" style={{ ['--tint' as string]: w.tint }}>
+        <div className="absolute inset-0 bg-[var(--tint)] sm:hidden" aria-hidden="true" />
+        <div className="relative flex items-end justify-between gap-4">
           <h3 className="text-[clamp(40px,3.6vw,56px)] leading-[0.95]">
             {w.title}
             {w.href && <span aria-hidden="true" className="text-[0.6em]"> ↗</span>}
           </h3>
           {(w.to || w.href) && (
-            <span aria-hidden="true" className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-white/30 bg-white/15 text-[20px] backdrop-blur-md transition-colors group-hover:bg-white group-hover:text-aura-ink">
+            <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/30 bg-white/15 text-[18px] backdrop-blur-md transition-colors group-hover:bg-white group-hover:text-aura-ink sm:h-14 sm:w-14 sm:text-[20px]">
               ↗
             </span>
           )}
         </div>
-        {w.problem && <p className="mt-3 max-w-[48ch] text-[15px] leading-snug text-white/70">{w.problem}</p>}
-        <p className={`${w.problem ? 'mt-1' : 'mt-3'} max-w-[48ch] text-[17px] leading-snug`}>{w.solution}</p>
-        <ul className="mt-4 flex flex-wrap gap-2 border-t border-white/25 pt-4" aria-label="Lo que hice">
+        {w.problem && <p className="relative mt-3 max-w-[48ch] text-[15px] leading-snug text-white/70">{w.problem}</p>}
+        <p className={`relative ${w.problem ? 'mt-1' : 'mt-3'} max-w-[48ch] text-[17px] leading-snug`}>{w.solution}</p>
+        <ul className="relative mt-4 flex flex-wrap gap-2 border-t border-white/25 pt-4" aria-label="Lo que hice">
           {w.skills.map((s) => (
             <li key={s} className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[13px]">{s}</li>
           ))}
@@ -186,7 +190,7 @@ const WorkCard: React.FC<{ w: WorkItem }> = ({ w }) => {
     </>
   );
 
-  const cls = 'group relative isolate block h-[clamp(580px,44vw,620px)] overflow-hidden rounded-[28px] text-white';
+  const cls = 'group relative isolate flex h-full flex-col overflow-hidden rounded-[28px] bg-aura-ink text-white sm:block sm:h-[clamp(580px,44vw,620px)]';
   const label = `${w.title}: ${w.solution}`;
   return (
     <div className={`reveal ${w.span}`}>
@@ -202,7 +206,7 @@ const WorkCard: React.FC<{ w: WorkItem }> = ({ w }) => {
 };
 
 export const Work: React.FC = () => (
-  <section id="trabajo" aria-labelledby="trabajo-t" className="mx-auto w-full max-w-[1440px] scroll-mt-6 px-4 py-16 sm:px-8 sm:py-24 lg:px-[60px]">
+  <section id="trabajo" aria-labelledby="trabajo-t" className="mx-auto w-full max-w-[1440px] scroll-mt-6 px-4 py-12 sm:px-8 sm:py-24 lg:px-[60px]">
     <div className="mb-10 grid gap-5 lg:grid-cols-[1.3fr_1fr] lg:items-end">
       <div>
         <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-aura-muted">Trabajo</p>

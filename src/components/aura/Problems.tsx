@@ -12,9 +12,8 @@ const message = (p: Problem) => `Hola Guillermo, vengo de tu sitio. ${p.q} Me in
 
 const Cta: React.FC<{ p: Problem; onPick?: (m: string) => void; dark?: boolean }> = ({ p, onPick, dark }) => {
   const wa = whatsappLink(message(p));
-  const cls = `group inline-flex min-h-[52px] items-center gap-2 rounded-full px-6 text-[16px] font-semibold ${
-    dark ? 'bg-white text-aura-ink' : 'bg-aura-ink text-white'
-  }`;
+  const cls = `group inline-flex min-h-[52px] items-center gap-2 rounded-full px-6 text-[16px] font-semibold ${dark ? 'bg-white text-aura-ink' : 'bg-aura-ink text-white'
+    }`;
   if (wa)
     return (
       <a href={wa} target="_blank" rel="noopener noreferrer" className={cls}>
@@ -47,10 +46,9 @@ export const Problems: React.FC<{ onPick?: (message: string) => void }> = ({ onP
   };
 
   return (
-    <section aria-labelledby="problemas-t" className="mx-auto w-full max-w-[1440px] px-4 py-20 sm:px-8 sm:py-28 lg:px-[60px]">
+    <section aria-labelledby="problemas-t" className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-8 sm:py-28 lg:px-[60px]">
       <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         <div>
-          <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-aura-muted">¿Te suena?</p>
           <h2 id="problemas-t" className="mt-4 max-w-[14ch] text-[clamp(44px,5.4vw,80px)] leading-[0.95]">
             Dime qué te frena. <em className="italic text-aura-violet">Te digo qué haría.</em>
           </h2>
@@ -65,16 +63,14 @@ export const Problems: React.FC<{ onPick?: (message: string) => void }> = ({ onP
                     type="button"
                     aria-expanded={on}
                     onClick={() => choose(i)}
-                    className={`group flex w-full items-center justify-between gap-6 border-b border-aura-rule py-4 text-left transition-colors ${
-                      on ? 'text-aura-ink' : 'text-aura-muted hover:text-aura-ink'
-                    }`}
+                    className={`group flex w-full items-center justify-between gap-6 border-b border-aura-rule py-4 text-left transition-colors ${on ? 'text-aura-ink' : 'text-aura-muted hover:text-aura-ink'
+                      }`}
                   >
                     <span className="font-serif text-[clamp(21px,2vw,28px)] leading-[1.15]">“{item.q}”</span>
                     <span
                       aria-hidden="true"
-                      className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-[15px] transition-all ${
-                        on ? 'rotate-90 bg-aura-ink text-white lg:rotate-0' : 'border border-aura-rule lg:opacity-0 lg:group-hover:opacity-100'
-                      }`}
+                      className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-[15px] transition-all ${on ? 'rotate-90 bg-aura-ink text-white lg:rotate-0' : 'border border-aura-rule lg:opacity-0 lg:group-hover:opacity-100'
+                        }`}
                     >
                       →
                     </span>

@@ -29,7 +29,7 @@ const ServiceCard: React.FC<{ index: number }> = ({ index }) => {
       href="#contacto"
       onPointerMove={move}
       onPointerLeave={leave}
-      className="svc reveal group relative isolate flex min-h-[520px] flex-col justify-between overflow-hidden rounded-[28px] p-6 text-white sm:p-7"
+      className="svc group relative isolate flex min-h-[440px] w-[84%] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-[28px] p-6 text-white sm:min-h-[520px] sm:w-auto sm:p-7"
       style={{ background: s.base }}
     >
       <div className="svc-orb">
@@ -60,12 +60,13 @@ const ServiceCard: React.FC<{ index: number }> = ({ index }) => {
 };
 
 export const Services: React.FC = () => (
-  <section id="servicios" aria-labelledby="servicios-t" className="mx-auto w-full max-w-[1440px] scroll-mt-6 px-4 py-16 sm:px-8 sm:py-24 lg:px-[60px]">
+  <section id="servicios" aria-labelledby="servicios-t" className="mx-auto w-full max-w-[1440px] scroll-mt-6 px-4 py-12 sm:px-8 sm:py-24 lg:px-[60px]">
     <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <h2 id="servicios-t" className="text-[clamp(52px,6.4vw,96px)] leading-[0.92]">Servicios</h2>
       <p className="max-w-[30ch] text-[16px] text-aura-muted">Una sola persona, de la idea al lanzamiento.</p>
     </div>
-    <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+    <p className="-mt-4 mb-5 text-[14px] text-aura-muted sm:hidden" aria-hidden="true">Desliza para ver los cuatro →</p>
+    <div className="svc-scroller reveal -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-3.5 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-4">
       {SERVICES.map((s, i) => (
         <ServiceCard key={s.n} index={i} />
       ))}

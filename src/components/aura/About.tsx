@@ -20,7 +20,7 @@ const Side: React.FC<{ n: string; title: string; items: string[]; dot: string }>
 );
 
 export const About: React.FC = () => (
-  <section id="sobre-mi" aria-labelledby="sobre-t" className="mx-auto w-full max-w-[1440px] scroll-mt-6 px-4 py-20 sm:px-8 sm:py-28 lg:px-[60px]">
+  <section id="sobre-mi" aria-labelledby="sobre-t" className="mx-auto w-full max-w-[1440px] scroll-mt-6 px-4 py-14 sm:px-8 sm:py-28 lg:px-[60px]">
     <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
       {/* Foto */}
       <div className="relative">

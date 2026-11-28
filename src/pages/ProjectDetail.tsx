@@ -47,25 +47,27 @@ const Hero: React.FC<{ p: ProjectData; t: CaseTheme }> = ({ p, t }) => {
   const meta = (['My Role', 'Industry', 'Timeline'] as const).filter((k) => p.metadata[k]);
   return (
     <section className="px-3 sm:px-4">
-      <div className="relative isolate h-[clamp(680px,64vw,900px)] overflow-hidden rounded-[24px] text-white sm:rounded-[28px]" aria-hidden="false">
-        <div className="absolute inset-0" style={{ background: t.bg }} />
-        <div aria-hidden="true">
+      {/* Móvil: pantallas arriba y texto abajo, sin encimarse. Escritorio: texto sobre la imagen. */}
+      <div className="relative isolate flex flex-col overflow-hidden rounded-[24px] bg-aura-ink text-white sm:block sm:h-[clamp(680px,64vw,900px)] sm:rounded-[28px]">
+        <div className="relative h-[clamp(300px,78vw,420px)] shrink-0 overflow-hidden sm:absolute sm:inset-0 sm:h-auto" aria-hidden="true">
+          <div className="absolute inset-0" style={{ background: t.bg }} />
           <HeroVisual t={t} />
+          <Grain />
+          <div
+            className="absolute inset-x-0 bottom-0 hidden h-[64%] backdrop-blur-[26px] [mask-image:linear-gradient(to_bottom,transparent,#000_40%)] sm:block"
+            style={{ background: `linear-gradient(to bottom, transparent 0%, ${t.tint} 55%, ${t.tint} 100%)` }}
+          />
         </div>
-        <Grain />
-        <div
-          className="absolute inset-x-0 bottom-0 h-[64%] backdrop-blur-[26px] [mask-image:linear-gradient(to_bottom,transparent,#000_40%)]"
-          style={{ background: `linear-gradient(to bottom, transparent 0%, ${t.tint} 55%, ${t.tint} 100%)` }}
-        />
         <span className="absolute left-5 top-5 inline-flex h-9 items-center gap-2 rounded-full bg-white px-3.5 text-[14px] font-semibold text-aura-ink shadow-[0_6px_20px_rgba(13,11,22,.12)] sm:left-8 sm:top-8">
           <span className="h-2 w-2 rounded-full" style={{ background: t.dot }} />
           {t.tag}
         </span>
-        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-10 lg:p-12">
-          <h1 className="text-[clamp(64px,10vw,160px)] leading-[0.86]">{t.name}</h1>
-          {t.note && <p className="mt-2 text-[14px] text-white/65">{t.note}</p>}
-          {kicker && <p className="mt-4 max-w-[30ch] font-serif text-[clamp(22px,2.2vw,32px)] italic leading-[1.15] text-white/90">{kicker}</p>}
-          <div className="mt-6 flex flex-wrap items-end justify-between gap-5 border-t border-white/25 pt-5">
+        <div className="relative p-5 pt-7 sm:absolute sm:inset-x-0 sm:bottom-0 sm:p-10 lg:p-12">
+          <div className="absolute inset-0 sm:hidden" style={{ background: t.tint }} aria-hidden="true" />
+          <h1 className="relative text-[clamp(56px,10vw,160px)] leading-[0.86]">{t.name}</h1>
+          {t.note && <p className="relative mt-2 text-[14px] text-white/65">{t.note}</p>}
+          {kicker && <p className="relative mt-4 max-w-[30ch] font-serif text-[clamp(22px,2.2vw,32px)] italic leading-[1.15] text-white/90">{kicker}</p>}
+          <div className="relative mt-6 flex flex-wrap items-end justify-between gap-5 border-t border-white/25 pt-5">
             <dl className="grid w-full grid-cols-2 gap-x-5 gap-y-3 sm:flex sm:w-auto sm:flex-wrap sm:gap-x-0">
               {meta.map((k, i) => (
                 <div key={k} className={`sm:pr-5 ${i > 0 ? 'sm:border-l sm:border-white/25 sm:pl-5' : ''}`}>
@@ -289,7 +291,7 @@ export const ProjectDetail: React.FC = () => {
               <HeroVisual t={nt} />
             </div>
             <div
-              className="absolute inset-x-0 bottom-0 h-[60%] backdrop-blur-[22px] [mask-image:linear-gradient(to_bottom,transparent,#000_45%)]"
+              className="absolute inset-x-0 bottom-0 h-[78%] backdrop-blur-[22px] sm:h-[60%] [mask-image:linear-gradient(to_bottom,transparent,#000_45%)]"
               style={{ background: `linear-gradient(to bottom, transparent, ${nt.tint})` }}
             />
             <span className="absolute left-5 top-5 inline-flex h-9 items-center rounded-full bg-white px-3.5 text-[14px] font-semibold text-aura-ink">Siguiente proyecto</span>
