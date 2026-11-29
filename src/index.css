@@ -25,16 +25,6 @@
 }
 
 @theme {
-  --color-brand-panel: #0f1512;
-  --color-brand-panel-soft: #17211d;
-  --color-brand-panel-line: #2b3932;
-  --color-brand-cream: #e8efe7;
-  --color-brand-cream-dark: #b6c3b8;
-  --color-brand-dark: #07100c;
-  --color-brand-accent: #9BFF72;
-  --color-brand-amber: #f0b35b;
-  --font-sans: "Aptos", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
-
   /* Aura */
   --color-aura-bg: #F7F6F3;
   --color-aura-ink: #0D0B16;
@@ -44,6 +34,7 @@
   --color-aura-pink: #FF4F8B;
   --color-aura-violet: #7B5CFF;
   --color-aura-blue: #3D6BFF;
+  --font-sans: "Satoshi", "Helvetica Neue", Arial, system-ui, sans-serif;
   --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
   --font-aura: "Satoshi", "Helvetica Neue", Arial, system-ui, sans-serif;
 }
@@ -55,8 +46,14 @@
   }
 
   body {
-    @apply bg-brand-dark text-brand-cream font-sans antialiased m-0 min-h-screen text-base;
+    margin: 0;
+    min-height: 100vh;
     overflow-x: hidden;
+    background: var(--color-aura-bg);
+    color: var(--color-aura-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   #root {
@@ -64,25 +61,7 @@
     max-width: 100%;
     overflow-x: hidden;
   }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-sans font-semibold tracking-tight text-brand-cream;
-  }
-
-  ::selection {
-    @apply bg-brand-accent text-brand-dark;
-  }
-
-  :focus-visible {
-    @apply outline-none ring-2 ring-brand-accent ring-offset-2 ring-offset-brand-dark;
-  }
 }
-
 
 /* ---------- Aura ---------- */
 .aura-page {

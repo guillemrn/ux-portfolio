@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { PROJECTS_DATA } from './CaseStudy';
+import { PROJECTS_DATA } from '../data/projects';
 import { CASE_THEMES } from '../data/caseThemes';
 import { FAQS } from '../data/site';
 

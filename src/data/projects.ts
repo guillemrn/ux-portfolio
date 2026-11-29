@@ -1,39 +1,4 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import type { Variants } from 'framer-motion';
-import {
-    Target,
-    TrendingUp,
-    CheckCircle,
-    Users,
-    Search,
-    Layout,
-    Zap,
-    BarChart
-} from 'lucide-react';
-
-// Animation Variants
-const staggerContainer: Variants = {
-    initial: {},
-    animate: {
-        transition: {
-            staggerChildren: 0.15
-        }
-    }
-};
-
-const fadeInUp: Variants = {
-    initial: { opacity: 0, y: 40 },
-    animate: {
-        opacity: 1,
-        y: 0,
-        transition: { duration: 0.8, ease: [0.25, 1, 0.5, 1] }
-    }
-};
-
-// ==========================================
-// PROJECT DATA DEFINITION
-// ==========================================
+// Contenido de los casos de estudio (textos e imágenes). La apariencia vive en caseThemes.ts.
 
 export interface ProjectData {
     title: string;
@@ -50,14 +15,12 @@ export interface ProjectData {
         phrase?: string;
     }[];
     process: {
-        icon: React.ReactNode;
         title: string;
         desc: string;
     }[];
     outcomes: {
         label?: string;
         text: string;
-        icon: React.ReactNode;
     }[];
     sectionLabels?: {
         challenge?: string;
@@ -102,7 +65,6 @@ export interface ProjectData {
     }[];
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export const PROJECTS_DATA: Record<string, ProjectData> = {
     "ecovis": {
         title: "Ecovis México: De sitio corporativo a herramienta comercial",
@@ -143,30 +105,26 @@ export const PROJECTS_DATA: Record<string, ProjectData> = {
         ],
         process: [
             {
-                icon: <Search size={20} />,
                 title: "01 — Entender el proceso comercial",
                 desc: "Trabajé con la responsable de Marketing para entender qué tipo de empresas buscaba Ecovis, quién investigaba sus soluciones y quién participaba en la decisión de compra. Con esa información construí un perfil inicial que sirvió para orientar la comunicación y la jerarquía del sitio."
             },
             {
-                icon: <Layout size={20} />,
                 title: "02 — Unificar la experiencia",
                 desc: "Reorganicé la arquitectura y navegación para eliminar inconsistencias acumuladas y crear una estructura común entre las distintas áreas del sitio. El objetivo era que una persona pudiera entender qué resuelve Ecovis, explorar sus soluciones y saber qué hacer después."
             },
             {
-                icon: <Zap size={20} />,
                 title: "03 — Hablar primero del problema del cliente",
                 desc: "La comunicación pasó de estar centrada principalmente en la empresa y sus productos a destacar el resultado que sus soluciones podían generar: ahorro, eficiencia energética y modernización de procesos industriales. Los CTAs y formularios se reorganizaron alrededor de esa intención."
             },
             {
-                icon: <BarChart size={20} />,
                 title: "04 — Implementación en Webflow",
                 desc: "Además del rediseño, implementé la nueva experiencia en Webflow manteniendo una necesidad importante del proyecto original: que Marketing pudiera administrar y publicar contenido sin depender de desarrollo."
             }
         ],
         outcomes: [
-            { label: "Experiencia", text: "Unificamos navegación, estructura y comunicación de un sitio que se había fragmentado con los años.", icon: <CheckCircle size={24} /> },
-            { label: "Posicionamiento", text: "El cliente reportó una mejora significativa en el posicionamiento digital después del rediseño y trabajo de SEO.", icon: <Zap size={24} /> },
-            { label: "Negocio", text: "Aproximadamente mes y medio después, Marketing reportó un aumento real en la llegada de prospectos cualificados.", icon: <TrendingUp size={24} /> }
+            { label: "Experiencia", text: "Unificamos navegación, estructura y comunicación de un sitio que se había fragmentado con los años." },
+            { label: "Posicionamiento", text: "El cliente reportó una mejora significativa en el posicionamiento digital después del rediseño y trabajo de SEO." },
+            { label: "Negocio", text: "Aproximadamente mes y medio después, Marketing reportó un aumento real en la llegada de prospectos cualificados." }
         ],
         galleryIntro: "Algunas de las decisiones que transformaron la experiencia y comunicación del sitio.",
         reflection: {
@@ -188,7 +146,7 @@ export const PROJECTS_DATA: Record<string, ProjectData> = {
         },
         liveUrl: "https://ecovismexico.com",
         gallery: [
-            { image: "/projects/ecovis/ecovis-hero.png", title: "De producto industrial a beneficio para el cliente", category: "Propuesta de valor" },
+            { image: "/projects/ecovis/ecovis-hero.webp", title: "De producto industrial a beneficio para el cliente", category: "Propuesta de valor" },
             { image: "/projects/ecovis/navbar.png", title: "Una navegación consistente para todo el sitio", category: "Arquitectura" },
             { image: "/projects/ecovis/contact-footer.png", title: "Un camino más claro hacia el equipo comercial", category: "Contacto" }
         ]
@@ -237,25 +195,22 @@ export const PROJECTS_DATA: Record<string, ProjectData> = {
         ],
         process: [
             {
-                icon: <Search size={20} />,
                 title: "01 — Cinco conversaciones, una señal inesperada",
                 desc: "Preparamos una guía para las entrevistas, pero mantuve las conversaciones abiertas para poder profundizar en lo que cada participante consideraba importante. Los artículos aparecieron en las conversaciones, pero no eran el tema más urgente. La necesidad de sentirse acompañadas apareció repetidamente."
             },
             {
-                icon: <Target size={20} />,
                 title: "02 — Replantear la propuesta",
                 desc: "En lugar de abandonar la idea original, la integramos dentro de una propuesta más amplia con tres dimensiones: apoyo material para donar y recibir artículos, apoyo emocional para conectar con otras madres, y apoyo profesional para ofrecer servicios y recuperar espacios de independencia."
             },
             {
-                icon: <Zap size={20} />,
                 title: "03 — Volver con las participantes",
                 desc: "Diseñé un prototipo interactivo en Figma y regresamos con las mismas cinco madres para poner la propuesta frente a ellas. Las sesiones nos permitieron observar cómo entendían esta combinación de donar, recibir, conectar y ofrecer servicios, y detectar oportunidades para seguir refinando la experiencia."
             }
         ],
         outcomes: [
-            { text: "La investigación cambió el problema que inicialmente queríamos resolver.", icon: <TrendingUp size={24} /> },
-            { text: "Cinco participantes entrevistadas volvieron para probar la propuesta.", icon: <Users size={24} /> },
-            { text: "El proyecto evolucionó de una experiencia de donaciones hacia una hipótesis más amplia de comunidad y apoyo.", icon: <Layout size={24} /> }
+            { text: "La investigación cambió el problema que inicialmente queríamos resolver." },
+            { text: "Cinco participantes entrevistadas volvieron para probar la propuesta." },
+            { text: "El proyecto evolucionó de una experiencia de donaciones hacia una hipótesis más amplia de comunidad y apoyo." }
         ],
         galleryIntro: "Del concepto a una experiencia que pudiéramos poner frente a las participantes.",
         reflection: {
@@ -325,31 +280,27 @@ export const PROJECTS_DATA: Record<string, ProjectData> = {
         ],
         process: [
             {
-                icon: <Zap size={20} />,
                 title: "01 — Llevar decisiones de producto a software funcionando",
                 desc: "Grofit pasó poco tiempo en Figma. En lugar de desarrollar primero un prototipo completo, utilicé IA y herramientas de desarrollo para llevar rápidamente las decisiones de producto a una versión funcional y probarla en la operación real de Almara."
             },
             {
-                icon: <Search size={20} />,
                 title: "02 — Salir de mi propio problema",
                 desc: "Que Grofit funcionara para Almara no significaba que otros negocios lo necesitaran. Empecé a conversar con emprendedores en mercados y eventos para entender cómo llevaban sus ventas, inventario y costos, encontrando problemas similares y otros que no había considerado."
             },
             {
-                icon: <Target size={20} />,
                 title: "03 — Convertir conversaciones en decisiones",
                 desc: "El feedback empezó a cuestionar mis propias suposiciones. Grofit comenzó pensando en productos artesanales, pero usuarios de servicios revelaron necesidades distintas. En lugar de convertir cada petición en una funcionalidad, empecé a separar lo que pedían del problema que necesitaban resolver."
             },
             {
-                icon: <BarChart size={20} />,
                 title: "04 — Del uso a la evidencia",
                 desc: "Los primeros usuarios plantearon una nueva pregunta: registrarse no significa haber encontrado valor. Instrumenté Grofit para observar qué utilizan, dónde abandonan y qué comportamientos pueden indicar que la herramienta empieza a formar parte de su operación."
             }
         ],
         outcomes: [
-            { text: "Construir rápidamente puede acercarme antes al problema, siempre que no confunda tener software funcionando con haber validado un producto.", icon: <Zap size={24} /> },
-            { text: "Lo que un usuario pide y el problema que necesita resolver no siempre son lo mismo.", icon: <Search size={24} /> },
-            { text: "Los registros importan menos que descubrir por qué alguien incorpora una herramienta a su trabajo y decide volver.", icon: <TrendingUp size={24} /> },
-            { text: "Diseño, tecnología y negocio dejan de ser disciplinas separadas cuando eres responsable del producto completo.", icon: <CheckCircle size={24} /> }
+            { text: "Construir rápidamente puede acercarme antes al problema, siempre que no confunda tener software funcionando con haber validado un producto." },
+            { text: "Lo que un usuario pide y el problema que necesita resolver no siempre son lo mismo." },
+            { text: "Los registros importan menos que descubrir por qué alguien incorpora una herramienta a su trabajo y decide volver." },
+            { text: "Diseño, tecnología y negocio dejan de ser disciplinas separadas cuando eres responsable del producto completo." }
         ],
         galleryIntro: "Producto real en uso y evidencia visual de cómo Grofit traduce operación diaria en una experiencia más clara.",
         reflection: {
@@ -408,31 +359,27 @@ export const PROJECTS_DATA: Record<string, ProjectData> = {
         personas: [],
         process: [
             {
-                icon: <Search size={20} />,
                 title: "01 — Escuchar antes de dibujar",
                 desc: "Partí del cuestionario del cliente y de su propio mapa de servicios: 4 áreas y 9 líneas de trabajo. Esa estructura se volvió la arquitectura del sitio, en lugar de una plantilla de servicios genérica."
             },
             {
-                icon: <Layout size={20} />,
                 title: "02 — Un lenguaje que solo ellos podían tener",
                 desc: "En lugar de un estilo \"moderno\" cualquiera, el sitio habla como un plano: rótulos numerados, retícula, monoespaciada para datos y un cursor tipo CAD con coordenadas reales de Guadalajara. El formulario de contacto es un cajetín de lámina y, al enviarlo, cae un sello de \"Recibido\"."
             },
             {
-                icon: <CheckCircle size={20} />,
                 title: "03 — Honestidad con el material",
                 desc: "Solo se muestran proyectos con fotos reales. Las áreas sin material llevan dibujos técnicos lineales marcados como \"esquema ilustrativo\", en vez de fotos genéricas. Cuando el cliente manda fotos, el sitio las incorpora solo."
             },
             {
-                icon: <Target size={20} />,
                 title: "04 — Del feedback a la decisión",
                 desc: "El cliente llegó con una diapositiva propia para la portada. En lugar de copiarla o descartarla, separé lo que pedía de cómo lo había dibujado: sus obras al frente, su frase, menos texto y redes visibles. Lo adapté para que funcionara en celular y en Google."
             }
         ],
         outcomes: [
-            { text: "Un sitio se vuelve memorable cuando su lenguaje visual nace del oficio del cliente, no de las tendencias.", icon: <Layout size={24} /> },
-            { text: "Más pasos no es mejor experiencia: mi primera versión del formulario le pedía demasiado al usuario. La simplifiqué a 4 campos y la personalidad la puse en los detalles, no en la fricción.", icon: <CheckCircle size={24} /> },
-            { text: "El feedback del cliente casi siempre trae una necesidad real, aunque la solución que propone no sea la correcta. Mi trabajo es traducirla.", icon: <Users size={24} /> },
-            { text: "Ser honesto con el contenido también es diseño: mostrar menos, pero real, construye más confianza que llenar con imágenes genéricas.", icon: <Search size={24} /> }
+            { text: "Un sitio se vuelve memorable cuando su lenguaje visual nace del oficio del cliente, no de las tendencias." },
+            { text: "Más pasos no es mejor experiencia: mi primera versión del formulario le pedía demasiado al usuario. La simplifiqué a 4 campos y la personalidad la puse en los detalles, no en la fricción." },
+            { text: "El feedback del cliente casi siempre trae una necesidad real, aunque la solución que propone no sea la correcta. Mi trabajo es traducirla." },
+            { text: "Ser honesto con el contenido también es diseño: mostrar menos, pero real, construye más confianza que llenar con imágenes genéricas." }
         ],
         galleryIntro: "Sitio en producción. Cada pieza conecta el trabajo de campo de SG Cities con una experiencia clara para quien busca un aliado de proyecto.",
         reflection: {
@@ -458,7 +405,7 @@ export const PROJECTS_DATA: Record<string, ProjectData> = {
     "trustlens": {
         title: "TrustLens: Entender lo que aceptas antes de dar clic",
         subtitle: "Una extensión de Chrome que utiliza IA para analizar términos y condiciones y señalar cláusulas que podrían afectar tus datos, dinero o propiedad intelectual.",
-        heroImage: "/projects/trustlens/hero.png",
+        heroImage: "/projects/trustlens/TrustLens - v1.0 - High risk.png",
         overview: "Aceptamos términos y condiciones constantemente, pero leer documentos de decenas de páginas antes de probar una nueva herramienta simplemente no es realista. Con TrustLens quise explorar una pregunta:",
         problem: "¿Podría una extensión detectar las cláusulas que realmente merecen nuestra atención y explicarlas mientras navegamos?",
         metadata: {
@@ -492,30 +439,26 @@ export const PROJECTS_DATA: Record<string, ProjectData> = {
         ],
         process: [
             {
-                icon: <Search size={20} />,
                 title: "01 — Un MVP que realmente funciona",
                 desc: "Construí una extensión de Chrome funcional que analiza una página de términos y condiciones mediante un LLM y devuelve los principales puntos de atención. En lugar de reemplazar el documento, TrustLens inyecta indicadores directamente sobre la página para mantener el contexto original."
             },
             {
-                icon: <Layout size={20} />,
                 title: "02 — Diseñar también para el costo de la IA",
                 desc: "Analizar el mismo documento cada vez generaba latencia y consumo innecesario de tokens. Implementé persistencia en Supabase para reutilizar análisis recientes. Si un documento ya había sido procesado, TrustLens podía recuperar el resultado sin volver a llamar al modelo."
             },
             {
-                icon: <Zap size={20} />,
                 title: "03 — El límite que no logré resolver",
                 desc: "Mi objetivo era que TrustLens funcionara desde cualquier página de un producto: entrar a un SaaS, detectar automáticamente sus documentos legales y mostrar el análisis. El MVP no llegó hasta ahí. La versión funcional necesita que el usuario esté directamente en la página de términos y condiciones para realizar el análisis."
             },
             {
-                icon: <Users size={20} />,
                 title: "04 — Construir en público",
                 desc: "Publiqué el proyecto y su landing en comunidades de tecnología y emprendimiento para obtener feedback temprano. El proyecto consiguió sus primeros registros y las conversaciones en Indie Hackers me ayudaron a cuestionar el enfoque inicial."
             }
         ],
         outcomes: [
-            { text: "Extensión de Chrome funcional conectada a un LLM.", icon: <CheckCircle size={24} /> },
-            { text: "Primeros registros y feedback obtenidos mediante Build in Public.", icon: <Users size={24} /> },
-            { text: "Identificación de una limitación clave antes de continuar desarrollando el producto.", icon: <TrendingUp size={24} /> }
+            { text: "Extensión de Chrome funcional conectada a un LLM." },
+            { text: "Primeros registros y feedback obtenidos mediante Build in Public." },
+            { text: "Identificación de una limitación clave antes de continuar desarrollando el producto." }
         ],
         galleryIntro: "Un producto funcional, no solamente un prototipo.",
         reflection: {
@@ -547,216 +490,4 @@ export const PROJECTS_DATA: Record<string, ProjectData> = {
             { image: "/projects/trustlens/TrustLens - v1.0 - High risk - Opened.png", title: "Detalle - Riesgo Alto Abierto", category: "Chrome UI", aspectRatio: 'portrait' }
         ]
     }
-};
-
-const cleanStepTitle = (title: string) => title.replace(/^\d+\s*(?:[—-]\s*)?/, '').trim();
-
-const ProcessBoard: React.FC<{
-    process: ProjectData['process'];
-}> = ({ process }) => {
-    return (
-        <div className="border-y border-brand-cream/10">
-            {process.map((step) => (
-                <div
-                    key={step.title}
-                    className="border-b border-brand-cream/10 py-5 last:border-b-0"
-                >
-                    <h3 className="text-2xl font-semibold leading-tight tracking-[-0.03em] text-brand-cream">
-                        {cleanStepTitle(step.title)}
-                    </h3>
-                    <p className="mt-3 max-w-3xl text-base leading-7 text-brand-cream-dark">{step.desc}</p>
-                </div>
-            ))}
-        </div>
-    );
-};
-
-export const CaseStudy: React.FC<{
-    id: string;
-    onImageClick: (image: { src: string; title: string }) => void;
-}> = ({ id, onImageClick }) => {
-    const project = PROJECTS_DATA[id] || PROJECTS_DATA.ecovis;
-    const keyGallery = project.gallery?.slice(0, 3) || [];
-    const pivotLabels = {
-        hypothesis: project.pivotLabels?.hypothesis || 'Hipótesis',
-        insight: project.pivotLabels?.insight || 'Insight',
-        solution: project.pivotLabels?.solution || 'Solución'
-    };
-
-    return (
-        <div className="w-full bg-brand-dark">
-            <article className="mx-auto flex w-full max-w-7xl flex-col gap-14 px-5 pb-20 sm:px-6 md:px-10 lg:px-12">
-                <motion.section
-                    variants={staggerContainer}
-                    initial="initial"
-                    whileInView="animate"
-                    viewport={{ once: true, margin: '-80px' }}
-                    className="max-w-4xl"
-                >
-                    <motion.div variants={fadeInUp}>
-                        <h2 className="max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-brand-cream md:text-5xl">
-                            {project.sectionLabels?.challenge || 'El reto real detrás de la pantalla.'}
-                        </h2>
-                        <p className="mt-6 max-w-3xl text-lg leading-8 text-brand-cream-dark">
-                            {project.overview} <strong className="font-semibold text-brand-cream">{project.problem}</strong>
-                        </p>
-                    </motion.div>
-                </motion.section>
-
-                {project.pivot && (
-                    <motion.section
-                        initial={{ opacity: 0, y: 24 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: '-80px' }}
-                        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                        className="grid gap-6"
-                    >
-                        <div className="max-w-3xl">
-                            <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-brand-cream md:text-5xl">
-                                {project.sectionLabels?.pivot || 'La decisión que cambió el enfoque.'}
-                            </h2>
-                        </div>
-
-                        <div className="grid gap-0 border-y border-brand-cream/10">
-                            {[
-                                [pivotLabels.hypothesis, project.pivot.hypothesis],
-                                [pivotLabels.insight, project.pivot.insight],
-                                [pivotLabels.solution, project.pivot.solution]
-                            ].map(([label, text]) => (
-                                <div
-                                    key={label}
-                                    className="grid gap-3 border-b border-brand-cream/10 py-5 last:border-b-0 md:grid-cols-[160px_1fr]"
-                                >
-                                    <p className="text-sm font-semibold text-brand-accent">{label}</p>
-                                    <p className="text-base leading-7 text-brand-cream-dark">{text}</p>
-                                </div>
-                            ))}
-                        </div>
-                    </motion.section>
-                )}
-
-                <motion.section
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-80px' }}
-                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                    className="grid gap-8"
-                >
-                    <div className="max-w-3xl">
-                        <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-brand-cream md:text-5xl">
-                            {project.sectionLabels?.process || 'Cómo se tomó forma.'}
-                        </h2>
-                    </div>
-                    <ProcessBoard process={project.process} />
-                </motion.section>
-
-                {keyGallery.length > 0 && (
-                    <motion.section
-                        variants={staggerContainer}
-                        initial="initial"
-                        whileInView="animate"
-                        viewport={{ once: true, margin: '-80px' }}
-                        className="grid gap-8"
-                    >
-                        <div className="grid gap-5 lg:grid-cols-[0.7fr_1fr] lg:items-end">
-                            <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-brand-cream md:text-5xl">
-                                {project.sectionLabels?.gallery || 'Evidencia visual.'}
-                            </h2>
-                            <p className="max-w-2xl text-base leading-7 text-brand-cream-dark lg:justify-self-end">
-                                {project.galleryIntro || 'Las pantallas necesarias para entender la solución. Se pueden abrir para inspeccionar detalle.'}
-                            </p>
-                        </div>
-
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                            {keyGallery.map((item, idx) => (
-                                <motion.button
-                                    key={`${item.image}-${idx}`}
-                                    variants={fadeInUp}
-                                    type="button"
-                                    onClick={() => onImageClick({ src: item.image, title: item.title })}
-                                    className={`group relative overflow-hidden rounded-2xl border border-brand-cream/10 bg-brand-panel text-left transition-all duration-500 hover:-translate-y-1 hover:border-brand-accent/35 ${item.aspectRatio === 'video' ? 'aspect-video min-h-[240px] sm:min-h-0' : 'aspect-[4/5] min-h-[320px] sm:min-h-0'}`}
-                                    aria-label={`Ampliar pantalla: ${item.title}`}
-                                >
-                                    <img
-                                        src={item.image}
-                                        alt={item.title}
-                                        className="h-full w-full object-contain p-4 transition-transform duration-700 group-hover:scale-[1.035]"
-                                        loading="lazy"
-                                        onError={(e) => {
-                                            const target = e.target as HTMLImageElement;
-                                            target.src = `https://placehold.co/900x700/07100c/e8efe7?text=${encodeURIComponent(item.title)}`;
-                                        }}
-                                    />
-                                    <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-brand-dark via-brand-dark/78 to-transparent p-4 pt-16">
-                                        <p className="text-xs font-semibold text-brand-accent">{item.category}</p>
-                                        <h3 className="mt-1 overflow-hidden text-base font-semibold leading-tight tracking-[-0.02em] text-brand-cream [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2]">
-                                            {item.title}
-                                        </h3>
-                                    </div>
-                                </motion.button>
-                            ))}
-                        </div>
-                    </motion.section>
-                )}
-
-                <motion.section
-                    variants={staggerContainer}
-                    initial="initial"
-                    whileInView="animate"
-                    viewport={{ once: true, margin: '-80px' }}
-                    className="grid gap-8"
-                >
-                    <div className="grid gap-0 border-y border-brand-cream/10">
-                        {project.outcomes.map((outcome, idx) => (
-                            <motion.div
-                                key={idx}
-                                variants={fadeInUp}
-                                className="grid gap-4 border-b border-brand-cream/10 py-5 last:border-b-0 md:grid-cols-[140px_1fr]"
-                            >
-                                <p className="text-sm font-semibold text-brand-accent">
-                                    {String(idx + 1).padStart(2, '0')}{outcome.label ? ` — ${outcome.label}` : ''}
-                                </p>
-                                <p className="text-base font-semibold leading-7 text-brand-cream">{outcome.text}</p>
-                            </motion.div>
-                        ))}
-                    </div>
-                </motion.section>
-
-                {project.showTestimonial && (
-                    <motion.section
-                        initial={{ opacity: 0, y: 24 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: '-80px' }}
-                        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                        className="border-t border-brand-cream/10 pt-8"
-                    >
-                        <p className="max-w-4xl text-2xl font-semibold leading-[1.18] tracking-[-0.03em] text-brand-cream md:text-3xl">
-                            “{project.testimonial.text.replace(/"/g, '')}”
-                        </p>
-                        <div className="mt-7">
-                            <p className="font-semibold text-brand-cream">{project.testimonial.author}</p>
-                            <p className="text-sm text-brand-cream-dark">{project.testimonial.company}</p>
-                        </div>
-                    </motion.section>
-                )}
-
-                {project.reflection && (
-                    <motion.section
-                        initial={{ opacity: 0, y: 24 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: '-80px' }}
-                        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                        className="border-t border-brand-cream/10 pt-8"
-                    >
-                        <h2 className="max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-brand-cream md:text-5xl">
-                            {project.reflection.title}
-                        </h2>
-                        <p className="mt-6 max-w-3xl text-lg leading-8 text-brand-cream-dark">
-                            {project.reflection.text}
-                        </p>
-                    </motion.section>
-                )}
-            </article>
-        </div>
-    );
 };

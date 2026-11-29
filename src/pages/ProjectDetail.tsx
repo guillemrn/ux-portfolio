@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { PROJECTS_DATA, type ProjectData } from '../components/CaseStudy';
+import { PROJECTS_DATA, type ProjectData } from '../data/projects';
 import { CASE_THEMES, metaKey, metaValue, type CaseTheme } from '../data/caseThemes';
 import { Orb, Grain, Arrow } from '../components/aura/Aura';
 import { CONTACT } from '../data/site';
