@@ -10,6 +10,12 @@ const json = (status, body) =>
 const str = (v, max = MAX.texto) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const esc = (v) => v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+// Verificación rápida: abre /api/lead en el navegador.
+// Responde si la función está publicada y si la variable de Make existe (sin mostrarla).
+export function GET() {
+  return json(200, { ok: true, funcion: 'publicada', make_configurado: Boolean(process.env.MAKE_WEBHOOK_URL) });
+}
+
 export async function POST(request) {
   const webhook = process.env.MAKE_WEBHOOK_URL;
   if (!webhook) return json(500, { ok: false, error: 'Falta configurar MAKE_WEBHOOK_URL' });

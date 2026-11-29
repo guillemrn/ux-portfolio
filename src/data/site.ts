@@ -19,8 +19,10 @@ export async function sendLead(data: Record<string, unknown>): Promise<boolean> 
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
     });
+    if (!res.ok) console.error('Formulario: /api/lead respondió', res.status, await res.text().catch(() => ''));
     return res.ok;
-  } catch {
+  } catch (err) {
+    console.error('Formulario: no se pudo llamar a /api/lead', err);
     return false;
   }
 }
