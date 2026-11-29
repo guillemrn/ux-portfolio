@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Orb, Grain, Arrow } from './Aura';
-import { QUESTIONS, getOpportunities, BIZ_LABEL, CONTACT, SERVICE_FOR, whatsappLink, type Answers, type Question } from '../../data/site';
+import { QUESTIONS, getOpportunities, BIZ_LABEL, CONTACT, SERVICE_FOR, whatsappLink, sendLead, type Answers, type Question } from '../../data/site';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 export type DiagnosisResult = { message: string; service: string };
@@ -55,33 +55,26 @@ export const Diagnostic: React.FC<{ onResult?: (r: DiagnosisResult) => void }> =
       service: results[0] ? SERVICE_FOR[results[0].service] ?? '' : '',
     });
 
-  const send = async (e: React.FormEvent) => {
+  const send = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     handOff();
-    const body = `${summary(`${lead.name} (${lead.email})`)}`;
-    if (!CONTACT.leadsEndpoint) {
-      window.location.assign(`mailto:${CONTACT.email}?subject=${encodeURIComponent(`Diagnóstico: ${lead.name}`)}&body=${encodeURIComponent(body)}`);
-      setStatus('sent');
-      return;
-    }
-    try {
-      setStatus('sending');
-      const res = await fetch(CONTACT.leadsEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: `Diagnóstico: ${lead.name}`,
-          nombre: lead.name,
-          email: lead.email,
-          respuestas: Object.fromEntries(QUESTIONS.map((q) => [q.q, answerText(q)])),
-          oportunidades: results.map((r) => r.title),
-          mensaje: body,
-        }),
-      });
-      setStatus(res.ok ? 'sent' : 'error');
-    } catch {
-      setStatus('error');
-    }
+    setStatus('sending');
+    const ok = await sendLead({
+      tipo: 'diagnostico',
+      nombre: lead.name,
+      email: lead.email,
+      titular: headline,
+      respuestas: {
+        negocio: answerText(QUESTIONS[0]),
+        datos: answerText(QUESTIONS[1]),
+        tiempo: answerText(QUESTIONS[2]),
+        sitio_web: answerText(QUESTIONS[3]),
+      },
+      oportunidades: results.map((r) => ({ titulo: r.title, beneficio: r.desc, servicio: SERVICE_FOR[r.service] ?? r.service })),
+      resumen: summary(`${lead.name} (${lead.email})`),
+      sitio_web: new FormData(e.currentTarget).get('sitio_web'),
+    });
+    setStatus(ok ? 'sent' : 'error');
   };
 
   const wa = whatsappLink(summary());
@@ -176,10 +169,14 @@ export const Diagnostic: React.FC<{ onResult?: (r: DiagnosisResult) => void }> =
                 (status === 'sent' ? (
                   <div className="mt-6 rounded-[14px] bg-[#F3F0FF] p-4">
                     <p className="font-semibold">Listo{lead.name ? `, ${lead.name.split(' ')[0]}` : ''}.</p>
-                    <p className="mt-1 text-[15px] text-aura-muted">Te escribo pronto.</p>
+                    <p className="mt-1 text-[15px] text-aura-muted">Te llega a tu correo y te escribo pronto.</p>
                   </div>
                 ) : (
                   <form onSubmit={send} className="mt-6 space-y-3">
+                    <label className="hidden" aria-hidden="true">
+                      No llenar
+                      <input name="sitio_web" tabIndex={-1} autoComplete="off" />
+                    </label>
                     <p className="text-[16px] font-medium">¿Lo revisamos juntos?</p>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="block">

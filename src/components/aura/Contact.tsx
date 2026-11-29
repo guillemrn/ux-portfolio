@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Orb, Grain, Arrow } from './Aura';
-import { CONTACT, SERVICE_OPTIONS, whatsappLink } from '../../data/site';
+import { CONTACT, SERVICE_OPTIONS, whatsappLink, sendLead } from '../../data/site';
 
-type Status = 'idle' | 'sending' | 'sent' | 'mail' | 'error';
+type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const label = 'mb-2 block text-[14px] font-medium text-aura-ink';
 const field =
@@ -38,28 +38,18 @@ export const Contact: React.FC<{ prefill?: string; prefillService?: string }> = 
   const message = typed ?? prefill ?? '';
   const wa = whatsappLink('Hola Guillermo, vengo de tu sitio.');
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const service = chosen || 'Aún no lo sé';
-    const subject = `Proyecto: ${service} · ${form.name}`;
-    const body = `Nombre: ${form.name}\nCorreo: ${form.email}\nServicio: ${service}\n\n${message}`;
-    if (!CONTACT.leadsEndpoint) {
-      // Sin servicio de formularios: abre el correo del visitante con todo listo.
-      window.location.assign(`mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
-      setStatus('mail');
-      return;
-    }
-    try {
-      setStatus('sending');
-      const res = await fetch(CONTACT.leadsEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ _subject: subject, nombre: form.name, email: form.email, servicio: service, mensaje: message }),
-      });
-      setStatus(res.ok ? 'sent' : 'error');
-    } catch {
-      setStatus('error');
-    }
+    setStatus('sending');
+    const ok = await sendLead({
+      tipo: 'contacto',
+      nombre: form.name,
+      email: form.email,
+      servicio: chosen || 'Aún no lo sé',
+      mensaje: message,
+      sitio_web: new FormData(e.currentTarget).get('sitio_web'),
+    });
+    setStatus(ok ? 'sent' : 'error');
   };
 
   const first = form.name.trim().split(' ')[0];
@@ -83,23 +73,25 @@ export const Contact: React.FC<{ prefill?: string; prefillService?: string }> = 
 
           {/* Formulario (en móvil va justo después del titular) */}
           <div className="self-start rounded-[24px] bg-white p-6 text-aura-ink lg:col-start-2 lg:row-span-2 lg:row-start-1 shadow-[0_40px_120px_rgba(0,0,0,.35)] sm:p-8 lg:p-10" aria-live="polite">
-            {status === 'sent' || status === 'mail' ? (
+            {status === 'sent' ? (
               <div className="flex min-h-[480px] flex-col justify-center">
                 <span aria-hidden="true" className="contact-check grid h-14 w-14 place-items-center rounded-full bg-aura-ink text-[24px] text-white">✓</span>
                 <p className="mt-6 font-serif text-[clamp(34px,3vw,44px)] leading-[1.02]">
-                  {status === 'sent' ? `Gracias${first ? `, ${first}` : ''}. Ya lo recibí.` : 'Tu mensaje está listo.'}
+                  {`Gracias${first ? `, ${first}` : ''}. Ya lo recibí.`}
                 </p>
                 <p className="mt-3 max-w-[40ch] text-[17px] text-aura-muted">
-                  {status === 'sent'
-                    ? 'Lo leo y te escribo a tu correo.'
-                    : 'Solo dale enviar en tu correo.'}
+                  Te escribo pronto a tu correo.
                 </p>
                 <button type="button" onClick={() => setStatus('idle')} className="link-slide mt-8 w-fit pb-0.5 text-[15px] text-aura-muted hover:text-aura-ink">
-                  {status === 'sent' ? 'Enviar otro mensaje' : 'Volver al formulario'}
+                  Enviar otro mensaje
                 </button>
               </div>
             ) : (
               <form onSubmit={submit} className="space-y-6">
+                <label className="hidden" aria-hidden="true">
+                  No llenar
+                  <input name="sitio_web" tabIndex={-1} autoComplete="off" />
+                </label>
                 <div className="grid gap-5 sm:grid-cols-2">
                   <label className="block">
                     <span className={label}>Nombre</span>

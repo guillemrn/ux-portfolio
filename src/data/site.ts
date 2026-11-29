@@ -9,10 +9,21 @@ export const CONTACT = {
   // TODO: tu número de WhatsApp, solo dígitos con lada internacional (ej. '5213312345678').
   // Mientras esté vacío, los botones de WhatsApp llevan al formulario de contacto.
   whatsapp: '',
-  // Opcional: URL de un formulario (por ejemplo Formspree) que recibe los diagnósticos.
-  // Se configura con VITE_LEADS_ENDPOINT en Vercel. Si no existe, se abre el correo.
-  leadsEndpoint: (import.meta.env.VITE_LEADS_ENDPOINT as string | undefined) ?? '',
 };
+
+/** Envía un formulario a /api/lead (función de Vercel que lo reenvía a Make). */
+export async function sendLead(data: Record<string, unknown>): Promise<boolean> {
+  try {
+    const res = await fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
 
 /** Enlace a WhatsApp con un mensaje precargado (vacío si no hay número). */
 export const whatsappLink = (text?: string) =>
