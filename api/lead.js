@@ -8,6 +8,7 @@ const json = (status, body) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
 const str = (v, max = MAX.texto) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+const esc = (v) => v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 export async function POST(request) {
   const webhook = process.env.MAKE_WEBHOOK_URL;
@@ -55,6 +56,25 @@ export async function POST(request) {
           resumen: str(data.resumen, MAX.mensaje),
         }),
   };
+
+  // Versiones listas para usar en correos (Make no tiene que recorrer el arreglo).
+  if (tipo === 'diagnostico') {
+    const ops = payload.oportunidades;
+    payload.oportunidades_texto = ops.map((o, i) => `${i + 1}. ${o.titulo} — ${o.beneficio}`).join('\n');
+    payload.oportunidades_html = ops.length
+      ? `<ol>${ops.map((o) => `<li><b>${esc(o.titulo)}</b> — ${esc(o.beneficio)}</li>`).join('')}</ol>`
+      : '';
+    const r = payload.respuestas;
+    payload.respuestas_html = [
+      ['Negocio', r.negocio],
+      ['Dónde lleva sus datos', r.datos],
+      ['Qué le quita tiempo', r.tiempo],
+      ['Sitio web', r.sitio_web],
+    ]
+      .map(([k, v]) => `<b>${k}:</b> ${esc(v || '—')}`)
+      .join('<br>');
+    payload.nombre_corto = nombre.split(/\s+/)[0];
+  }
 
   try {
     const res = await fetch(webhook, {
