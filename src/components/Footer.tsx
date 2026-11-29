@@ -17,7 +17,7 @@ export const Footer: React.FC = () => {
 
                     <div className="grid gap-4">
                         <a
-                            href="https://calendar.app.google/XMitpYAAxeGATFc28"
+                            href="https://calendar.app.google/oXH4MHj4xiYxxVuX8"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-brand-accent px-7 py-4 text-center font-semibold text-brand-dark transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98]"

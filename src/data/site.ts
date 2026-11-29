@@ -2,7 +2,7 @@
 
 export const CONTACT = {
   email: 'hola@guillermoml.com',
-  calendar: 'https://calendar.app.google/XMitpYAAxeGATFc28',
+  calendar: 'https://calendar.app.google/oXH4MHj4xiYxxVuX8',
   linkedin: 'https://linkedin.com/in/guillemrn',
   instagram: 'https://www.instagram.com/guillermomrnl/',
   cv: '/cv-guillermo-moreno.pdf',
