@@ -241,7 +241,7 @@ export const PROJECTS_DATA: Record<string, ProjectData> = {
             { image: "/projects/maternar/Onboarding - Step 3.png", title: "Onboarding - Paso 3", category: "UI Onboarding", aspectRatio: 'portrait' }
         ]
     },
-    "artisan": {
+    "grofit": {
         title: "Grofit: De llevar mi negocio en Excel a construir una herramienta para emprendedores",
         subtitle: "Una plataforma para registrar ventas, gastos e inventario y entender mejor cómo está funcionando un pequeño negocio.",
         heroImage: "/projects/grofit/dashboard-presentado.webp",

@@ -7,7 +7,7 @@ const DIST_DIR = path.resolve('dist');
 const INDEX_PATH = path.join(DIST_DIR, 'index.html');
 
 const PROJECTS = {
-  artisan: {
+  grofit: {
     title: 'Grofit | Caso de estudio SaaS para pequeños negocios - Guillermo Moreno',
     description:
       'Caso de estudio de Grofit, una plataforma para registrar ventas, gastos e inventario, nacida de un problema propio y llevada a producto activo para emprendedores.',

@@ -12,7 +12,7 @@ const GROFIT_SKILLS = ['Estrategia', 'Investigación', 'UX/UI', 'Desarrollo con 
 
 const Featured: React.FC = () => (
   <Link
-    to="/project/artisan"
+    to="/project/grofit"
     aria-label="Grofit: ver caso completo"
     className="reveal group aura-night relative isolate grid overflow-hidden rounded-[28px] text-white lg:min-h-[720px] lg:grid-cols-[0.95fr_1.05fr]"
   >

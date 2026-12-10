@@ -23,7 +23,7 @@ const NEON = 'radial-gradient(circle, #FFC2DA 0%, #FF4F8B 36%, #7B5CFF 62%, rgba
 const LAVANDA = 'radial-gradient(circle, #DCD1FF 0%, #7B5CFF 40%, #3D6BFF 62%, rgba(61,107,255,0) 76%)';
 
 export const CASE_THEMES: Record<string, CaseTheme> = {
-  artisan: {
+  grofit: {
     name: 'Grofit', note: 'Antes Artisan', tag: 'Producto propio', dot: '#FF6A3D',
     bg: 'linear-gradient(140deg, #FFD3B6 0%, #FF9EC0 48%, #B9A6FF 100%)', tint: 'rgba(70,24,60,.82)', aura: BRASA,
     galleryBg: 'linear-gradient(140deg, #FFE7D8 0%, #FFD0C0 100%)',
@@ -53,7 +53,7 @@ export const CASE_THEMES: Record<string, CaseTheme> = {
     galleryBg: 'linear-gradient(150deg, #EEF2FF 0%, #DCE4FF 100%)',
     outcomesTitle: 'Resultados', liveLabel: 'Ver sitio', hero: 'screen',
     heroImages: ['/projects/ecovis/ecovis-hero.webp'],
-    next: 'artisan',
+    next: 'grofit',
   },
   trustlens: {
     name: 'TrustLens', tag: 'Experimento con IA', dot: '#7B5CFF',
@@ -61,7 +61,7 @@ export const CASE_THEMES: Record<string, CaseTheme> = {
     galleryBg: 'linear-gradient(150deg, #F4F0FF 0%, #E4DBFF 100%)',
     outcomesTitle: 'Resultados', liveLabel: 'Ver proyecto', hero: 'popup',
     heroImages: ['/projects/trustlens/TrustLens - v1.0 - High risk.png'],
-    next: 'artisan',
+    next: 'grofit',
   },
 };
 
