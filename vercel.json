@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/project/artisan",
+      "destination": "/project/grofit",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/).*)",
